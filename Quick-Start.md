@@ -1,0 +1,60 @@
+To get started, you can deploy all the modules for the service by using one of the approaches described below.  
+
+## 1-click Deploy
+To make it easy to deploy the service and see how it works, we have published the service, including all the modules in the repository, as a serverless application on AWS Serverless Application Repository. Follow the steps below to deploy this application in your AWS account:
+
+1. [Create an AWS account](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html) if you do not already have one and login
+1. Go to this app's page on the [Serverless Application Repository]() (TODO: link) and click "Deploy"
+1. Provide the required app parameters and click "Deploy"
+
+### Parameters
+
+The app has the following parameters:
+
+1. `Stage` (optional) - The stage where the application is running in, e.g., dev, prod. Default: test
+
+## Manually Deploy from Source
+
+You can also download the source code from GitHub, build and deploy all the modules from the source. 
+
+### Prerequisites
+The source code of the repository is written and built using Java8 and nodejs10 runtimes. You will need to install Java8 and nodejs10:
+- Java8: [download](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+- Nodejs10: [download](https://nodejs.org/en/download/)
+
+To build and deploy the service manually from your machine, you will also need to install and configure [Maven](https://maven.apache.org/index.html), [Vue CLI](https://cli.vuejs.org/guide/) and [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html)
+ - Maven references: [download](https://maven.apache.org/download.cgi) and [install](https://maven.apache.org/install.html)
+ - Vue CLI references: [install](https://cli.vuejs.org/guide/installation.html)
+ - AWS CLI references: [install](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html)
+
+### Build
+After downloading the source code from GitHub, run the following maven command to build the source code:
+```bash
+bin/build-all.sh
+```
+The command will compile the code, run unit tests and generate deployable assets such as JAR files for java modules.
+
+### Package
+The service resources are defined in [SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) (AWS Serverless Application Model) templates. You can install the service into your own AWS account by packaging and deploying the SAM template `template.yaml` under `<module>/sam/app` folder for each module.
+
+To package the SAM templates, first you will need an S3 bucket to store the artifacts such as your AWS Lambda function code. AWS CloudFormation will use the artifacts from the S3 bucket for deployment. If you don't have an S3 bucket yet, you can run the following command to create an S3 bucket:
+```
+aws s3 mb s3://<your bucket name>
+```
+
+Then set the environment variable `PACKAGE_BUCKET` using the following command:
+```bash
+export PACKAGE_BUCKET=<your bucket name>
+```
+
+Then run the following maven command to package the templates:
+```bash
+bin/package-all.sh 
+``` 
+The command generates a `packaged-template.yaml` file under folder `<module>/target/sam/app` for each module. The packaged template is now deployable to AWS CloudFormation.
+
+### Deploy
+Run the following command to deploy the packaged templates to your AWS account:
+```bash
+bin/deploy-all.sh -s <stage of the service, dev, prod etc.>
+```
