@@ -49,10 +49,10 @@ List APIs can return a lot of results. It is a good idea to have pagination on L
 With List API pagination, one API call only returns one page of results along with a next token. The next token can be used in the next API call to list the results of the next page.
 
 When it comes to the next token implementation, there are several things to consider:
-1. Security. The token should be encrypted to avoid any internal implementation details leaked to users. This prevents malicious users from generating a valid token to hack the service. We used AWS KMS to encrypt and decrypt a token. See implementation. 
-1. Expiration. The token should expire after a finite time. This prevents malicious users from using the valid token to attack the service. We included a TTL for token expiration. See implementation.
+1. Security. The token should be encrypted to avoid any internal implementation details leaked to users. This prevents malicious users from generating a valid token to hack the service. We use AWS KMS to encrypt and decrypt a token in this project. See [implementation](../master/aws-serverless-app-repo-reference-backend/src/main/java/com/amazonaws/serverless/apprepo/api/impl/pagination/EncryptedTokenSerializer.java). 
+1. Expiration. The token should expire after a finite time. This prevents malicious users from using the valid token to attack the service. A TTL for token expiration is included when generating the token in this project. See [implementation](../master/aws-serverless-app-repo-reference-backend/src/main/java/com/amazonaws/serverless/apprepo/api/impl/pagination/TimeBasedTokenSerializer.java).
 
-In backend service, data is stored in DynamoDB. ListApplications API uses DynamoDB's query API on hash key. DynamoDB has native pagination support. It returns a startKey from query API that can be used to query on the next page. The startKey is deserialized into a JSON string and a TTL is added to it. It is then encrypted to become the next token used in ListApplications API. See implementation.
+In backend service, data is stored in DynamoDB. ListApplications API uses DynamoDB's query API on hash key. DynamoDB has native pagination support. It returns a startKey from query API that can be used to query on the next page of DynamoDB records. The startKey is deserialized into a JSON string and a TTL is added to it. It is then encrypted to become the next token used in ListApplications API. See [implementation](../master/aws-serverless-app-repo-reference-backend/src/main/java/com/amazonaws/serverless/apprepo/api/impl/pagination/PaginationTokenSerializer.java).
 
 
 ## Integration Tests
