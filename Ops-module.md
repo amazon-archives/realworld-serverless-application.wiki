@@ -1,4 +1,4 @@
-aws-serverless-app-repo-reference-ops module defines the operational resources for the project using SAM templates. It creates Amazon CloudWatch alarms and dashboards for the project.
+aws-serverless-app-repo-reference-implementation-ops module defines the operational resources for the project using SAM templates. It creates Amazon CloudWatch alarms and dashboards for the project.
 
 ## Alarms
 CloudWatch alarms are used to detect anomaly of the service. An Amazon SNS topic is attached to the alarms to allow users to take actions when an alarm is in alarm state.
