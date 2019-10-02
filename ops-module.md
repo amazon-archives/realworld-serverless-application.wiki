@@ -8,4 +8,4 @@ The CloudWatch dashboard in aws-serverless-app-repo-reference-ops module include
 
 Here is an example dashboard when you deploy the module into your AWS account:
 
-<TODO: dashboard screenshot>
+![Dashboard](../raw/master/aws-serverless-app-repo-reference-ops/images/dashboard.png)
