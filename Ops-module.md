@@ -1,7 +1,7 @@
 aws-serverless-app-repo-reference-implementation-ops module defines the operational resources for the project using SAM templates. It creates Amazon CloudWatch alarms and dashboards for the project.
 
 ## Alarms
-CloudWatch alarms are used to detect anomalies in a running service. When a metric breaches its threshold(s), CloudWatch alarms go into 'Alarm' state and can send a notification (via Amazon SNS) to relevant stakeholders. Learn more about CloudWatch alarms in their [documentation].(https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html)
+CloudWatch alarms are used to detect anomalies in a running service. When a metric breaches its threshold(s), CloudWatch alarms go into 'Alarm' state and can send a notification (via Amazon SNS) to relevant stakeholders. Learn more about CloudWatch alarms in their [documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html).
 
 ## Dashboard
 The CloudWatch dashboard in aws-serverless-app-repo-reference-ops module includes CloudWatch metrics and insights query results. The CloudWatch metrics can be used to monitor the health of the service. The CloudWatch insights query results can help quickly identify the top users or errors of the service.
