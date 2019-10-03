@@ -17,7 +17,7 @@ The app has the following parameters:
 
 You can also download the source code from GitHub, build and deploy all the modules from the source. 
 
-### Prerequisites
+### Pre-requisites
 The source code of the repository is written and built using Java8 and node.js10 runtimes. You will need to install Java8 and node.js10:
 - Java8: [download](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 - Node.js10: [download](https://nodejs.org/en/download/)
