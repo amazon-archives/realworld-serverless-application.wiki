@@ -35,7 +35,7 @@ bin/build-all.sh
 The command will compile the code, run unit tests and generate deployable assets such as JAR files for java modules.
 
 ### Package
-The service resources are defined in [SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) (AWS Serverless Application Model) templates. You can install the service into your own AWS account by packaging and deploying the SAM template `template.yaml` under `<module>/sam/app` folder for each module.
+The AWS resources used in the application are defined in [SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) (AWS Serverless Application Model) templates. You can install the service into your own AWS account by packaging and deploying the SAM template `template.yaml` under `<module>/sam/app` folder for each module.
 
 To package the SAM templates, first you will need an S3 bucket to store the artifacts such as your AWS Lambda function code. AWS CloudFormation will use the artifacts from the S3 bucket for deployment. If you don't have an S3 bucket yet, you can run the following command to create an S3 bucket:
 ```
