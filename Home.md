@@ -4,7 +4,7 @@ This project is an adaptation of the AWS Serverless Application Repository. It's
 
 ## What is in it
 1) A request-response backend that uses AWS Lambda and API Gateway to support 5 APIs: CreateApplication, GetApplication, UpdateApplication, DeleteApplication, and ListApplication
-2) A static frontend website hosted on S3 and access control provided by Amazon Cognito User Pools.
+2) A static frontend website hosted on S3 and authentication and authorization provided by Amazon Cognito User Pools.
 3) Alarms and dashboards provided by AWS CloudWatch
 4) An analytics module that provides out of the box data analytics for the deployed service
 
