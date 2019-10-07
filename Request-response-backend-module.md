@@ -1,3 +1,13 @@
+- [Architecture](#architecture)
+- [Build from Source](#build-from-source)
+- [Swagger Codegen](#swagger-codegen)
+- [Serverless Container](#serverless-container)
+- [List API Pagination](#list-api-pagination)
+- [Integration Tests](#integration-tests)
+  * [Cucumber](#cucumber)
+  * [API Gateway generated SDK](#api-gateway-generated-sdk)
+  * [Running Integration Tests](#running-integration-tests)
+
 aws-serverless-app-repo-reference-backend is a backend service built using AWS API Gateway and Lambda. It has the following 5 APIs:
 * CreateApplication: create an application 
 * UpdateApplication: update the application metadata
@@ -74,20 +84,20 @@ bin/generate-sdk.sh -i <API GW Rest API ID>
 ```
 
 ### Running Integration Tests
-First set the environment variable PACKAGE_BUCKET using the following command:
+You will need an Amazon S3 bucket to run the integration tests. If you don't have one, you can run the following AWS CLI command to create one:
 ```bash
-export PACKAGE_BUCKET=<your s3 bucket name>
+aws s3 mb s3://<your S3 bucket name>
 ```
-The PACKAGE_BUCKET will store the packaged artifacts, and AWS CloudFormation will use them for deployment.
+The S3 bucket will store the packaged artifacts, and AWS CloudFormation will use them for deployment.
 
-Run the following command to run the integration tests:
+Then run the following commands to run the integration tests:
 ```bash
 cd aws-serverless-app-repo-reference-backend
-mvn clean verify -P remote -DskipIntegTests=false
+mvn clean verify -DpackageBucket=<your S3 bucket name>
 ```
 
 The command will run the following three integration tests phases:
-1. `pre-integration-test`: it runs the script [`integ-test-env-setup.sh`](../master/aws-serverless-app-repo-reference-backend/bin/integ-test-env-setup.sh). The script deploys the service into your AWS account as a test CloudFormation stack. It also deploys a stack to bring up the resources that are needed for the integration tests.
+1. `pre-integration-test`: it deploys the service into your AWS account as a test CloudFormation stack. It also deploys a stack to bring up the resources that are needed for the integration tests.
 1. `integration-test`: it runs the integration tests against the created API Gateway endpoint from the test CloudFormation stack. 
-1. `post-integration-test`: it runs the script [`integ-test-env-teardown.sh`](../master/aws-serverless-app-repo-reference-backend/bin/integ-test-env-teardown.sh). It deletes the CloudFormation stacks created in `pre-integration-test` phase.
+1. `post-integration-test`: it deletes the CloudFormation stacks created in `pre-integration-test` phase.
 
