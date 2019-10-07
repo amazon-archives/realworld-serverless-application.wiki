@@ -28,11 +28,13 @@ To build and deploy the service manually from your machine, you will also need t
  - AWS CLI references: [install](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html)
 
 ### Build
-After downloading the source code from GitHub, run the following maven command to build the source code:
-```bash
-bin/build-all.sh
+After downloading the source code from GitHub, run the following commands to build the source code:
 ```
-The command will compile the code, run unit tests and generate deployable assets such as JAR files for java modules.
+npm install --prefix aws-serverless-app-repo-reference-static-website
+npm run ci --prefix aws-serverless-app-repo-reference-static-website
+mvn clean compile
+```
+The command will compile the code and run unit tests
 
 ### Package
 The AWS resources used in the service are defined in [SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) (AWS Serverless Application Model) templates. You can install the service into your own AWS account by packaging and deploying the SAM template `template.yaml` under `<module>/sam/app` folder for each module.
@@ -42,19 +44,14 @@ To package the SAM templates, first you will need an S3 bucket to store the arti
 aws s3 mb s3://<your bucket name>
 ```
 
-Then set the environment variable `PACKAGE_BUCKET` using the following command:
-```bash
-export PACKAGE_BUCKET=<your bucket name>
-```
-
 Then run the following maven command to package the templates:
-```bash
-bin/package-all.sh 
+```
+mvn clean package -DpackageBucket=<your bucket name>
 ``` 
-The command generates a `packaged-template.yaml` file under folder `<module>/target/sam/app` for each module. The packaged template is now deployable to AWS CloudFormation.
+The command generates a `packaged-template.yaml` file under folder `target/sam/app`. The packaged template is now deployable to AWS CloudFormation.
 
 ### Deploy
-Run the following command to deploy the packaged templates to your AWS account:
+Run the following AWS CLI command to deploy the packaged templates to your AWS account:
 ```bash
-bin/deploy-all.sh -s <stage of the service, dev, prod etc.>
+aws cloudformation deploy --template-file target/sam/app/packaged-template.yaml --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --stack-name <your-stack-name>
 ```
