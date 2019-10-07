@@ -57,3 +57,5 @@ Run the following AWS CLI command to deploy the packaged templates to your AWS a
 ```bash
 aws cloudformation deploy --template-file target/sam/app/packaged-template.yaml --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --stack-name <your-stack-name>
 ```
+## After Deployment
+After deployment, you will be able to access the service APIs via static website. You can find the URL of the static website in the output section of the deployed CloudFormation stack.
