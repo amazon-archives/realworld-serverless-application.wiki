@@ -30,8 +30,10 @@ To build and deploy the service manually from your machine, you will also need t
 ### Build
 After downloading the source code from GitHub, run the following commands to build the source code:
 ```
-npm install --prefix aws-serverless-app-repo-reference-static-website
-npm run ci --prefix aws-serverless-app-repo-reference-static-website
+cd aws-serverless-app-repo-reference-static-website
+npm install
+npm run ci
+cd ..
 mvn clean test
 ```
 The command will compile the code and run unit tests
