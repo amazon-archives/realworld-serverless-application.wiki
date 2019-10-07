@@ -32,7 +32,7 @@ After downloading the source code from GitHub, run the following commands to bui
 ```
 npm install --prefix aws-serverless-app-repo-reference-static-website
 npm run ci --prefix aws-serverless-app-repo-reference-static-website
-mvn clean compile
+mvn clean test
 ```
 The command will compile the code and run unit tests
 
