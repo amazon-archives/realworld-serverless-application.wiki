@@ -1,8 +1,10 @@
+The Quickstart guide is meant to help you get started. By using one of the approaches below, you can deploy all the modules in this project together in your AWS Account.
+
 - [1-click Deploy](#1-click-deploy)
 - [Manually Deploy from Source](#manually-deploy-from-source)
 - [After Deployment](#after-deployment)
 
-To get started, you can deploy all the modules for the service by using one of the approaches described below.  
+  
 
 ## 1-click Deploy
 To make it easy to deploy the service and see how it works, we have published the service, including all the modules in the repository, as a serverless application on AWS Serverless Application Repository. Follow the steps below to deploy this application in your AWS account:
