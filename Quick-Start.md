@@ -63,3 +63,8 @@ aws cloudformation deploy --template-file target/sam/app/packaged-template.yaml 
 ```
 ## After Deployment
 After deployment, you will be able to access the service APIs via static website. You can find the URL of the static website in the output section of the deployed CloudFormation stack.
+
+To dive deep into each module you have deployed from this project, continue to read the walkthroughs:
+* Frontend and Backend
+* Operations
+* Event Driven
