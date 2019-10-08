@@ -1,3 +1,7 @@
+- [1-click Deploy](#1-click-deploy)
+- [Manually Deploy from Source](#manually-deploy-from-source)
+- [After Deployment](#after-deployment)
+
 To get started, you can deploy all the modules for the service by using one of the approaches described below.  
 
 ## 1-click Deploy
