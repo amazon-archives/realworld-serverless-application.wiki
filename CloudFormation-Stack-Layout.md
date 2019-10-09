@@ -13,6 +13,6 @@ Each component stack uses [nested stacks](https://docs.aws.amazon.com/AWSCloudFo
 1. helping you to avoid hitting the CloudFormation [stack resource limit](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-limits.html). This is very important since CloudFormation does not support refactoring resources between stacks, so fixing this after hitting the limit can be painful.
 1. tagging a group of related resources with the same AWS tags. When you tag a nested stack, the same tags are applied to all resources within the nested stack that support tagging.
 
-The following diagram illustrates how component stacks organize their resources in nested stacks:
+The following diagram illustrates how component stacks organize their resources into nested stacks:
 
 TODO: diagram showing nested stacks of component stacks
