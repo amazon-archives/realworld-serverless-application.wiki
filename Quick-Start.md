@@ -64,10 +64,10 @@ Run the following AWS CLI command to deploy the packaged templates to your AWS a
 ```bash
 aws cloudformation deploy --template-file target/sam/app/packaged-template.yaml --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --stack-name <your-stack-name>
 ```
-## Post Deployment
-After deployment, you will be able to access the service APIs via static website. You can find the URL of the static website in the output section of the deployed CloudFormation stack.
+You can now access the service APIs via the static website. The URL of the static website is available in the output section of the deployed CloudFormation stack.
 
-To dive deep into each module you have deployed from this project, continue to read the walkthroughs:
+## Post Deployment
+To learn more about the modules, you can read through their documentation. To understand implementation details, read the walkthroughs:
 * Frontend and Backend
 * [Operations](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Serverless-Operations)
 * Event Driven
