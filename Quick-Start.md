@@ -68,5 +68,5 @@ After deployment, you will be able to access the service APIs via static website
 
 To dive deep into each module you have deployed from this project, continue to read the walkthroughs:
 * Frontend and Backend
-* Operations
+* [Operations](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Serverless-Operations)
 * Event Driven
