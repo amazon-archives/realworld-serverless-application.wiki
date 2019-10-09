@@ -1,4 +1,4 @@
-The Quickstart guide is meant to help you get started. By using one of the approaches below, you can deploy all the modules in this project together in your AWS Account.
+The Quickstart guide is meant to help you get started. By using one of the approaches below, you can deploy all the modules (backend, frontend, analytics and operations) in this project together in your AWS Account.
 
 - [1-click Deploy](#1-click-deploy)
 - [Manually Deploy from Source](#manually-deploy-from-source)
