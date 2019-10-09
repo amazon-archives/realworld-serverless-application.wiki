@@ -4,7 +4,7 @@ Content
 1. Walkthroughs
    1. Request-response Backend Module
    1. Serverless Event-Driven Archietecture
-   1. Serverless Operations
+   1. [Serverless Operations](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Serverless-Operations)
 1. Modules
    1. [backend](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Request-response-backend-module)
    1. [ops](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/ops-module)
