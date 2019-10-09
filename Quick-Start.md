@@ -67,7 +67,7 @@ aws cloudformation deploy --template-file target/sam/app/packaged-template.yaml 
 You can now access the service APIs via the static website. The URL of the static website is available in the output section of the deployed CloudFormation stack.
 
 ## Post Deployment
-To learn more about the modules, you can read through their documentation. To understand implementation details, read the walkthroughs:
+To learn more about the modules, you can read through their documentation and see the following walkthroughs:
 * Frontend and Backend
 * [Operations](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Serverless-Operations)
 * Event Driven
