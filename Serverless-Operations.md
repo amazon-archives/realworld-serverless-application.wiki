@@ -18,7 +18,7 @@ API Gateway metrics include 5XX error count and availability, request count, 4XX
 ### API Lambda metrics
 API Lambda metrics include error count and success rate, invocations and latency. It shows usage and health of the lambda function.
 ### CloudWatch Insights queries
-CloudWatch Insights queries include 
+CloudWatch Insights queries include "Top 10 customers by Request Count", "Top 10 Customers Impacted by API 5xx", "Top 10 API 5xx Errors", "Top 10 API 4xx Errors" and "Top 10 API 4xx Errors". They give an insight of api performance and how customers are impacted by performance issues.
 
 
 
