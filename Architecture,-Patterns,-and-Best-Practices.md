@@ -1,1 +1,1 @@
-TODO
+The following subsections go into detail about the architecture, patterns, and best practices used in this serverless application, including code references where applicable.
