@@ -25,7 +25,7 @@ To manually deploy the application from the source code, follow the steps descri
 
 ### Pre-requisites
 The source code of the repository is written and built using Java8 and node.js10 runtimes. You will need to install Java8 and node.js10:
-- Amazon Correto 8 (an Open JDK [download](https://aws.amazon.com/corretto/)) OR Java8 ([download](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html))
+- Amazon Correto 8 (an Open JDK [download](https://aws.amazon.com/corretto/) and [install](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/macos-install.html)) OR Java8 ([download](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html))
 - Node.js10 ([download](https://nodejs.org/en/download/))
 
 To build and deploy the service manually from your machine, you will also need to install and configure [Maven](https://maven.apache.org/index.html), [Vue CLI](https://cli.vuejs.org/guide/) and [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html)
