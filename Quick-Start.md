@@ -33,9 +33,9 @@ To build and deploy the service manually from your machine, you will also need t
  - Vue CLI references ([install](https://cli.vuejs.org/guide/installation.html))
  - AWS CLI references ([install](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html))
 
-### Build
-1. Download the source code from the GitHub repository.
-2. Run the following commands to build the source code:
+### 1. Build
+a. Download the source code from the GitHub repository.
+b. Run the following commands to build the source code:
 ```
 cd aws-serverless-app-repo-reference-static-website
 npm install
@@ -45,7 +45,7 @@ mvn clean test
 ```
 The commands above will compile the code and run unit tests
 
-### Package
+### 2. Package
 The AWS resources used in the service are defined in [SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) (AWS Serverless Application Model) templates. You can install the service into your own AWS account by packaging and deploying the SAM template `template.yaml` under `sam/app` folder.
 
 To package the SAM templates, first you will need an S3 bucket to store the artifacts such as your AWS Lambda function code. AWS CloudFormation will use the artifacts from the S3 bucket for deployment. If you don't have an S3 bucket yet, you can run the following command to create an S3 bucket:
@@ -59,12 +59,12 @@ mvn clean package -DpackageBucket=<your bucket name>
 ``` 
 The command generates a `packaged-template.yaml` file under folder `target/sam/app`. The packaged template is now deployable to AWS CloudFormation.
 
-### Deploy
+### 3. Deploy
 Run the following AWS CLI command to deploy the packaged templates to your AWS account:
 ```bash
 aws cloudformation deploy --template-file target/sam/app/packaged-template.yaml --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --stack-name <your-stack-name>
 ```
-## After Deployment
+## Post Deployment
 After deployment, you will be able to access the service APIs via static website. You can find the URL of the static website in the output section of the deployed CloudFormation stack.
 
 To dive deep into each module you have deployed from this project, continue to read the walkthroughs:
