@@ -34,7 +34,8 @@ To build and deploy the service manually from your machine, you will also need t
  - AWS CLI references ([install](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html))
 
 ### Build
-After downloading the source code from GitHub, run the following commands to build the source code:
+1. Download the source code from the GitHub repository.
+2. Run the following commands to build the source code:
 ```
 cd aws-serverless-app-repo-reference-static-website
 npm install
@@ -42,7 +43,7 @@ npm run ci
 cd ..
 mvn clean test
 ```
-The command will compile the code and run unit tests
+The commands above will compile the code and run unit tests
 
 ### Package
 The AWS resources used in the service are defined in [SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) (AWS Serverless Application Model) templates. You can install the service into your own AWS account by packaging and deploying the SAM template `template.yaml` under `sam/app` folder.
