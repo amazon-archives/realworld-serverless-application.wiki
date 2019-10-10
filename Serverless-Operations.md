@@ -9,7 +9,7 @@ To view the alarms setup by the project deployment:
     1. Api4xxErrors: it alarms when 4xx error rate is above 0.3 for 5 mins. 4xx is treated as expected during normal application running while a large percentage of 4xx can also denote a bad version deployment.
     1. ApiAvailability: it alarms when 5xx error rate is above 0.1 for 5 mins. 5xx is not expected and indicates server error.
     1. ApiLatencyP90: it alarms when latency P90 is above 2000 for 5 mins. It indicates a latency spike and notifies you when customers are experience outstanding high latency.
-    1. ApiLatencyP50: it alarms when latency P50 is above 200 for 5 mins. It monitors the average latency for 
+    1. ApiLatencyP50: it alarms when latency P50 is above 200 for 5 mins. It monitors the average latency for the most slowest 50 percent of requests and indicates the general experience of customers.
 
 TODO: ADD SCREENSHOT FOR ALARMS
 
