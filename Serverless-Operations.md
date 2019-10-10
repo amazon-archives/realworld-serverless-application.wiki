@@ -3,7 +3,7 @@ Operations plays an important role in production service. In this project, we ar
 ## Alarms
 After following the [Quick Start](../Quick-Start) to deploy the project, the operations component will be deployed into your AWS account. To find the alarms that have been created:
  
-1. Login to your AWS account that you deployed the project to. If you have not deployed the project, check [Quickstart](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Quick-Start) guide.
+1. Login to your AWS account that you deployed the project to. If you have not deployed the project, check [Quick Start](../Quick-Start).
 1. Go to CloudWatch console and click "Alarms".
 1. Search for "ops" and you will see four alarms: Api4xxErrors, ApiLatencyP90, ApiAvailability and ApiLatencyP50. The alarms monitor for the most critical operational problems: error rate, availability and latency.
 1. Click on one of the alarms and you will see the detail page for the alarm.
