@@ -11,11 +11,18 @@ To view the alarms setup by the project deployment:
     1. ApiLatencyP90: it alarms when latency P90 is above 2000 for 5 mins. It indicates a latency spike and notifies you when customers are experience outstanding high latency.
     1. ApiLatencyP50: it alarms when latency P50 is above 200 for 5 mins. It monitors the average latency for the most slowest 50 percent of requests and indicates the general experience of customers.
 
-TODO: ADD SCREENSHOT FOR ALARMS
+Here is an example of alarms:
+
+![Dashboard](../raw/master/ops/images/alarms.png)
 
 If the alarms go into "ALARM" state, messages will be sent to an [Amazon SNS](https://aws.amazon.com/sns/?whats-new-cards.sort-by=item.additionalFields.postDateTime&whats-new-cards.sort-order=desc) topic, called "AlarmsTopic" and prefixed with "realworld-serverless-application-ops-Alarm". To receive notifications from the topic, you can subscribe to the topic:
 1. Go to Amazon SNS console, click "Topics" and choose the topic "realworld-serverless-application-ops-Alarm-xxx-AlarmsTopic".
 1. On the detail page, click "Create subscription" and use the desired protocol and endpoint. For example, if you want to receive email notification, you can choose "Email" under "Protocol" and put your email address under "Endpoint".
+
+Here is an example email notification:
+
+![Dashboard](../raw/master/ops/images/alarm-email.png)
+
 ## Dashboard
 1. Go to CloudWatch console and click "Dashboards".
 1. Click on the name "Dashboard-xxx" and you will see the dashboard
