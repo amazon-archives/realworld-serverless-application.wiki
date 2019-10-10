@@ -21,16 +21,23 @@ If the alarms go into "ALARM" state, messages will be sent to an [Amazon SNS](ht
 1. Click on the name "Dashboard-xxx" and you will see the dashboard
 
 The dashboard is composed of three parts: API Gateway metrics, API Lambda metrics and CloudWatch Insights queries.
+
+Here is an example dashboard:
+
+![Dashboard](../raw/master/ops/images/dashboard.png)
+
 ### API Gateway metrics
 API Gateway metrics provide a view of API usage and health. Metrics include 5XX error count and availability, request count, 4XX error count, and latency.
 ### API Lambda metrics
 API Lambda metrics measure usage and health of the lambda function. Metrics include error count and success rate, invocations, and latency.
 ### CloudWatch Insights queries
-CloudWatch Insights provides insights to API performance and how customers are impacted by performance issues. Queries include "Top 10 customers by Request Count", "Top 10 Customers Impacted by API 5xx", "Top 10 API 5xx Errors", "Top 10 API 4xx Errors" and "Top 10 API 4xx Errors". 
+CloudWatch Insights provides insights to API performance and how customers are impacted by performance issues. Queries include "Top 10 customers by Request Count", "Top 10 Customers Impacted by API 5xx", "Top 10 API 5xx Errors", "Top 10 API 4xx Errors" and "Top 10 API Latency Requests". 
 
 "Top 10 customers by Request Count" and "Top 10 Customers Impacted by API 5xx" respectively show customers who are most actively using the service and who are most impacted by service issues. 
 
-![Dashboard](../raw/master/ops/images/dashboard.png)
+"Top 10 API 5xx Errors", "Top 10 API 4xx Errors" provides the error messages or error types.
+
+"Top 10 API Latency Requests" allows you to understand which types of requests are experiencing highest latencies.
 
 ## CI (Continuous Integration)
 ## CD (Continuous Deployment)
