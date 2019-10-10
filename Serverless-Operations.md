@@ -30,7 +30,7 @@ CloudWatch Insights provides insights to API performance and how customers are i
 
 "Top 10 customers by Request Count" and "Top 10 Customers Impacted by API 5xx" respectively show customers who are most actively using the service and who are most impacted by service issues. 
 
-
+![Dashboard](../raw/master/ops/images/dashboard.png)
 
 ## CI (Continuous Integration)
 ## CD (Continuous Deployment)
