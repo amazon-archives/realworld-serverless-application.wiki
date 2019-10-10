@@ -21,7 +21,7 @@ The app has the following parameters:
 
 ## Manually Deploy from Source
 
-To manually deploy the application from the source code, follow the steps described in this section. At the end, you will have a running instance of this application in your AWS account. 
+To manually deploy the application from the source code, follow the steps described in this section. At the end, you will have a running instance of this application in your AWS account. You will be able to use the deployed service from the static website.
 
 ### Pre-requisites
 The source code of the repository is written and built using Java8 and node.js10 runtimes. You will need to install Java8 and node.js10:
@@ -64,7 +64,7 @@ Run the following AWS CLI command to deploy the packaged templates to your AWS a
 ```bash
 aws cloudformation deploy --template-file target/sam/app/packaged-template.yaml --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --stack-name <your-stack-name>
 ```
-You can now access the service APIs via the static website. The URL of the static website is available in the output section of the deployed CloudFormation stack.
+You can now access the service APIs via the static website. The URL of the static website is available in the output section of the deployed CloudFormation stack. Go to the CloudFormation console and click on your root stack. At the top, you will see an Outputs tab that will display the URL you can use to access the static website.
 
 ## Post Deployment
 To learn more about the modules, you can read through their documentation and see the following walkthroughs:
