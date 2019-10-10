@@ -1,8 +1,8 @@
-Operations plays an important role in production service. In this project, we are trying to show how we follow the operational best practices including setting up alarms, dashboards, CI (Continuous Integration) and CD (Continuous Deployment). After following the [Quick Start](../Quick-Start) to deploy the project, the operations component will be deployed into your AWS account as well. 
-
-The operations component includes CloudWatch Alarms and Dashboards.
+Operations plays an important role in production service. In this project, we are trying to show how we follow the operational best practices including setting up alarms, dashboards, CI (Continuous Integration) and CD (Continuous Deployment). 
 
 ## Alarms
+After following the [Quick Start](../Quick-Start) to deploy the project, the operations component will be deployed into your AWS account. To find the alarms that have been created:
+ 
 1. Login to your AWS account that you deployed the project to. If you have not deployed the project, check [Quickstart](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Quick-Start) guide.
 1. Go to CloudWatch console and click "Alarms".
 1. Search for "ops" and you will see four alarms: Api4xxErrors, ApiLatencyP90, ApiAvailability and ApiLatencyP50. The alarms monitor for the most critical operational problems: error rate, availability and latency.
