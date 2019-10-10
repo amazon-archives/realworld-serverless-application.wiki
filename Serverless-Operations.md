@@ -1,7 +1,7 @@
 Operations plays an important role in production service. In this project, we are trying to show how we follow the operational best practices including setting up alarms, dashboards, CI (Continuous Integration) and CD (Continuous Deployment). 
 
 ## Alarms
-After following the [Quick Start](../Quick-Start) to deploy the project, the operations component will be deployed into your AWS account. To find the alarms that have been created:
+After following the [Quick Start](./Quick-Start) to deploy the project, the operations component will be deployed into your AWS account. To find the alarms that have been created:
  
 1. Login to your AWS account that you deployed the project to. If you have not deployed the project, check [Quick Start](../Quick-Start).
 1. Go to CloudWatch console and click "Alarms".
