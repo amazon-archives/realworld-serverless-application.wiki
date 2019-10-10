@@ -1,4 +1,7 @@
-The walkthrough for ops module provides a thorough view of operational resources for the project. The ops module consists of Amazon CloudWatch alarms and dashboards.
+Operations plays an important role in production service. In this project, we are trying to show how we follow the operational best practices including setting up alarms, dashboards, CI (Continuous Integration) and CD (Continuous Deployment). After following the [Quick Start](../Quick-Start) to deploy the project, the operations component will be deployed into your AWS account as well. 
+
+The operations component includes CloudWatch Alarms and Dashboards.
+
 ## Alarms
 1. Login to your AWS account that you deployed the project to. If you have not deployed the project, check [Quickstart](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Quick-Start) guide.
 1. Go to CloudWatch console and click "Alarms".
@@ -19,6 +22,9 @@ API Gateway metrics include 5XX error count and availability, request count, 4XX
 API Lambda metrics include error count and success rate, invocations and latency. It shows usage and health of the lambda function.
 ### CloudWatch Insights queries
 CloudWatch Insights queries include "Top 10 customers by Request Count", "Top 10 Customers Impacted by API 5xx", "Top 10 API 5xx Errors", "Top 10 API 4xx Errors" and "Top 10 API 4xx Errors". They give an insight of api performance and how customers are impacted by performance issues.
+
+## CI (Continuous Integration)
+## CD (Continuous Deployment)
 
 
 
