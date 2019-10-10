@@ -34,8 +34,8 @@ To build and deploy the service manually from your machine, you will also need t
  - AWS CLI references ([install](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html))
 
 ### 1. Build
-a. Download the source code from the GitHub repository.
-b. Run the following commands to build the source code:
+* Clone the source code from the GitHub repository
+* Run the following commands to build the source code:
 ```
 cd aws-serverless-app-repo-reference-static-website
 npm install
