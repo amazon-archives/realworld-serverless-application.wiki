@@ -8,4 +8,4 @@ The CloudWatch dashboard in aws-serverless-app-repo-reference-ops module include
 
 Here is an example dashboard that shows the metrics when you deploy the module into your AWS account:
 
-![Dashboard](../raw/master/aws-serverless-app-repo-reference-ops/images/dashboard.png)
+![Dashboard](../raw/master/ops/images/dashboard.png)
