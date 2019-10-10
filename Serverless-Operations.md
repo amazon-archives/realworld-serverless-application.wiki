@@ -4,8 +4,12 @@ Operations plays a vital role in a production service. In this project, we have 
 To view the alarms setup by the project deployment:
 1. Login to your AWS account that you deployed the project to. If you have not deployed the project, check [Quick Start](./Quick-Start).
 1. Go to CloudWatch console and click "Alarms".
-1. Search for "<stack-name>-Ops" and you will see four alarms: Api4xxErrors, ApiLatencyP90, ApiAvailability and ApiLatencyP50. The alarms monitor for the most critical operational problems: error rate, availability and latency.
-1. Click on one of the alarms and you will see the detail page for the alarm.
+1. Search for {stack-name}-Ops and you will see four alarms: Api4xxErrors, ApiAvailability, ApiLatencyP90 and ApiLatencyP50. The alarms monitor for the most critical operational problems: error rate, availability and latency.
+1. Click on one of the alarms and you will see the detail page for each alarm.
+    1. Api4xxErrors: it alarms when 4xx error rate is above 0.3 for 5 mins. 4xx is treated as expected during normal application running while a large percentage of 4xx can also denote a bad version deployment.
+    1. ApiAvailability: it alarms when 5xx error rate is above 0.1 for 5 mins. 5xx is not expected and indicates server error.
+    1. ApiLatencyP90: it alarms when latency P90 is above 2000 for 5 mins. It indicates a latency spike and notifies you when customers are experience outstanding high latency.
+    1. ApiLatencyP50: it alarms when latency P50 is above 200 for 5 mins. It monitors the average latency for 
 
 TODO: ADD SCREENSHOT FOR ALARMS
 
