@@ -7,6 +7,8 @@ To view the alarms setup by the project deployment:
 1. Search for "<stack-name>-Ops" and you will see four alarms: Api4xxErrors, ApiLatencyP90, ApiAvailability and ApiLatencyP50. The alarms monitor for the most critical operational problems: error rate, availability and latency.
 1. Click on one of the alarms and you will see the detail page for the alarm.
 
+TODO: ADD SCREENSHOT FOR ALARMS
+
 If the alarms go into "ALARM" state, messages will be sent to an [Amazon SNS](https://aws.amazon.com/sns/?whats-new-cards.sort-by=item.additionalFields.postDateTime&whats-new-cards.sort-order=desc) topic, called "AlarmsTopic". To receive notifications from the topic, you can subscribe to the topic:
 1. Go to Amazon SNS console, click "Topics" and choose the "AlarmsTopic".
 1. On the detail page, click "Create subscription" and use the desired protocol and endpoint.
