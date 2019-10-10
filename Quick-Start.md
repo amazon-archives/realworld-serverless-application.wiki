@@ -69,5 +69,5 @@ You can now access the service APIs via the static website. The URL of the stati
 ## Post Deployment
 To learn more about the modules, you can read through their documentation and see the following walkthroughs:
 * Frontend and Backend
-* [Operations](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Serverless-Operations)
+* [Operations](./Serverless-Operations)
 * Event Driven
