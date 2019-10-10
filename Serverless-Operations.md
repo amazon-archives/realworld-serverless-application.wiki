@@ -15,7 +15,7 @@ TODO: ADD SCREENSHOT FOR ALARMS
 
 If the alarms go into "ALARM" state, messages will be sent to an [Amazon SNS](https://aws.amazon.com/sns/?whats-new-cards.sort-by=item.additionalFields.postDateTime&whats-new-cards.sort-order=desc) topic, called "AlarmsTopic" and prefixed with "realworld-serverless-application-ops-Alarm". To receive notifications from the topic, you can subscribe to the topic:
 1. Go to Amazon SNS console, click "Topics" and choose the topic "realworld-serverless-application-ops-Alarm-xxx-AlarmsTopic".
-1. On the detail page, click "Create subscription" and use the desired protocol and endpoint.
+1. On the detail page, click "Create subscription" and use the desired protocol and endpoint. For example, if you want to receive email notification, you can choose "Email" under "Protocol" and put your email address under "Endpoint".
 ## Dashboard
 1. Go to CloudWatch console and click "Dashboards".
 1. Click on the name "Dashboard-xxx" and you will see the dashboard
@@ -27,6 +27,10 @@ API Gateway metrics provide a view of API usage and health. Metrics include 5XX 
 API Lambda metrics measure usage and health of the lambda function. Metrics include error count and success rate, invocations, and latency.
 ### CloudWatch Insights queries
 CloudWatch Insights provides insights to API performance and how customers are impacted by performance issues. Queries include "Top 10 customers by Request Count", "Top 10 Customers Impacted by API 5xx", "Top 10 API 5xx Errors", "Top 10 API 4xx Errors" and "Top 10 API 4xx Errors". 
+
+"Top 10 customers by Request Count" and "Top 10 Customers Impacted by API 5xx" respectively show customers who are most actively using the service and who are most impacted by service issues. 
+
+
 
 ## CI (Continuous Integration)
 ## CD (Continuous Deployment)
