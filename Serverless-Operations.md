@@ -4,7 +4,7 @@ Operations plays a vital role in a production service. In this project, we have 
 To view the alarms setup by the project deployment:
 1. Login to your AWS account that you deployed the project to. If you have not deployed the project, check [Quick Start](./Quick-Start).
 1. Go to CloudWatch console and click "Alarms".
-1. Search for {stack-name}-Ops and you will see four alarms: Api4xxErrors, ApiAvailability, ApiLatencyP90 and ApiLatencyP50. The alarms monitor for the most critical operational problems: error rate, availability and latency.
+1. Search for "realworld-serverless-application-ops-Alarm" and you will see four alarms: Api4xxErrors, ApiAvailability, ApiLatencyP90 and ApiLatencyP50. The alarms monitor for the most critical operational problems: error rate, availability and latency.
 1. Click on one of the alarms and you will see the detail page for each alarm.
     1. Api4xxErrors: it alarms when 4xx error rate is above 0.3 for 5 mins. 4xx is treated as expected during normal application running while a large percentage of 4xx can also denote a bad version deployment.
     1. ApiAvailability: it alarms when 5xx error rate is above 0.1 for 5 mins. 5xx is not expected and indicates server error.
@@ -13,8 +13,8 @@ To view the alarms setup by the project deployment:
 
 TODO: ADD SCREENSHOT FOR ALARMS
 
-If the alarms go into "ALARM" state, messages will be sent to an [Amazon SNS](https://aws.amazon.com/sns/?whats-new-cards.sort-by=item.additionalFields.postDateTime&whats-new-cards.sort-order=desc) topic, called "AlarmsTopic". To receive notifications from the topic, you can subscribe to the topic:
-1. Go to Amazon SNS console, click "Topics" and choose the "AlarmsTopic".
+If the alarms go into "ALARM" state, messages will be sent to an [Amazon SNS](https://aws.amazon.com/sns/?whats-new-cards.sort-by=item.additionalFields.postDateTime&whats-new-cards.sort-order=desc) topic, called "AlarmsTopic" and prefixed with "realworld-serverless-application-ops-Alarm". To receive notifications from the topic, you can subscribe to the topic:
+1. Go to Amazon SNS console, click "Topics" and choose the topic "realworld-serverless-application-ops-Alarm-xxx-AlarmsTopic".
 1. On the detail page, click "Create subscription" and use the desired protocol and endpoint.
 ## Dashboard
 1. Go to CloudWatch console and click "Dashboards".
