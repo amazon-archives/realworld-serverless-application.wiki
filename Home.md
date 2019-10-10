@@ -11,6 +11,6 @@ This project is an adaptation of the AWS Serverless Application Repository. It's
 ## How to use it
 You can use it in the following ways:
 1. As a study: All the source code, tests and infrastructure templates are available to review, fork and modify for custom use.
-2. Deploy it all at once: This will deploy the whole project in your AWS account. See [Quickstart](https://github.com/honglu/sar-prototype/wiki/Quick-Start) for a step by step guide.
+2. Deploy it all at once: This will deploy the whole project in your AWS account. See [Quickstart](./Quick-Start) for a step by step guide.
 3. Deploy it individually: Each module can be deployed as a standalone application. Follow the steps laid out in respective sections to deploy individually.
 
