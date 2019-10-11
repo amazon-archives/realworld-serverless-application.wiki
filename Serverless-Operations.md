@@ -52,13 +52,9 @@ CloudWatch Insights provides insights to API performance and how customers are i
 "Top 10 API Latency Requests" allows you to understand which types of requests are experiencing highest latencies.
 
 ## CI (Continuous Integration)
-Serverless application [aws-sam-codebuild-ci](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~aws-sam-codebuild-ci) is used to setup CI for this GitHub repository using AWS CodeBuild. See the readme of the serverless application for information on how to use it.
+Serverless application [aws-sam-codebuild-ci](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~aws-sam-codebuild-ci) is used to setup CI for this GitHub repository using AWS CodeBuild. See the [readme](https://github.com/awslabs/aws-sam-codebuild-ci) of aws-sam-codebuild-ci for details on the application.
 
-The AWS CodeBuild runs the build commands specified in [buildspec.yaml](../buildspec.yaml) that compile and run unit tests for the project when a PR is submitted or when a commit is pushed to master branch. You can see the AWS CodeBuild Badge on the README file that shows the build status of master branch.
-
-
-
-You can see the AWS CodeBuild badge 
+The AWS CodeBuild runs the commands specified in [buildspec.yaml](../master/buildspec.yaml) that compile and run unit tests for the project when a PR is created or when a commit is pushed to master branch. You can also see the AWS CodeBuild Badge on the [README](../master/README.md) file that shows the build status of master branch.
 
 ## CD (Continuous Deployment)
 
