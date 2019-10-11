@@ -36,7 +36,7 @@ To build and deploy the service manually from your machine, you will also need t
 #### Versions
 The project only builds and runs on Java8 and Node.js10. If you have other versions of Java or Node.js, you will need to download the configure Java8 and Node.js10.
 
-The minimum version requirement for AWS CLI is 1.16.66. 
+The minimum version requirement for AWS CLI is 1.16.66. If you have an older version of AWS CLI, you will need to upgrade it.
 
 ### 1. Build
 * Clone the source code from the GitHub repository
