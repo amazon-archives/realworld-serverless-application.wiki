@@ -11,8 +11,5 @@ Content
    1. [Application Logic](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Application-Logic)
    1. [AWS SAM](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/AWS-SAM)
    1. [Operations (DevOps)](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Operations-(DevOps))
-1. Modules
-   1. [Back-end (Request/Response)](https://github.com/awslabs/realworld-serverless-application/wiki/Request-response-backend-module)
-   1. [
     
 
