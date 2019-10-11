@@ -4,6 +4,7 @@ Content
    1. [Back-end](https://github.com/awslabs/realworld-serverless-application/wiki/Back-end)
    1. [Static Website](https://github.com/awslabs/realworld-serverless-application/wiki/Static-Website)
    1. [Serverless Operations](https://github.com/awslabs/realworld-serverless-application/wiki/Serverless-Operations)
+   1. [CI/CD](https://github.com/awslabs/realworld-serverless-application/wiki/CI-CD)
 1. Architecture, Patterns, and Best Practices
    1. [CloudFormation Stack Layout](https://github.com/awslabs/realworld-serverless-application/wiki/CloudFormation-Stack-Layout)
    1. [CloudFormation Patterns and Best Practices](https://github.com/awslabs/realworld-serverless-application/wiki/CloudFormation-Patterns-and-Best-Practices)
