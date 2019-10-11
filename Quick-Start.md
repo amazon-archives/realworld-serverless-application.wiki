@@ -73,7 +73,10 @@ aws cloudformation deploy --template-file target/sam/app/packaged-template.yaml 
 ## Post Deployment
 The deployment takes around 10 minutes to complete. Once completed, you can access the service APIs via the static website. The URL of the static website is available in the output section of the deployed CloudFormation stack. Go to the CloudFormation console and click on your root stack. At the top, you will see an Outputs tab that will display the URL you can use to access the static website.
 
-To learn more about the modules, you can read through their documentation and see the following walkthroughs:
+The deployment launches all components in your AWS account so you can experiment around with the deployed service. However, if you would like to setup a more production-like environment with separate CI/CD pipelines, follow these instructions: [CI](./Serverless-Operations#ci-continuous-integration) and [CD](Serverless-Operations#cd-continuous-deployment).
+
+To learn more about the components, you can read through their documentation and see the following walkthroughs:
 * Frontend and Backend
 * [Operations](./Serverless-Operations)
 * Event Driven
+
