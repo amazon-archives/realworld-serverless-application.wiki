@@ -2,7 +2,7 @@ It is very common for applications to handle user requests, process data, and re
 
 For example, the create-application operation of the service is exposed via an [Amazon API Gateway](https://aws.amazon.com/api-gateway/) endpoint. Customers interact with the service using the AWS SDK and the AWS console, where auth(n) and auth(z) is managed via AWS IAM. Requests made to the service get routed to AWS Lambda where the business logic is executed, and state is managed via Amazon DynamoDB. The open source project captures the request/response architecture of the production service almost identically, except that we show how to use [Amazon Cognito](https://aws.amazon.com/cognito/) for authentication and authorization. The following diagram captures the architecture for the back-end component released with this open source project.
 
-![Backend architecture](https://github.com/awslabs/realworld-serverless-application/blob/master/backend/images/architecture.png)
+![Backend architecture](https://github.com/awslabs/realworld-serverless-application/blob/master/backend/images/back_end_diagram.png)
 
 The back-end component implements the following operations:
 * CreateApplication: creates an application
