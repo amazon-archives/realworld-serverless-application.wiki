@@ -29,11 +29,14 @@ In general, application resource attributes that need to be referenced elsewhere
 1. It supports parameter hierarchies, making it easy to organize parameters and also bulk fetch all parameters for an application.
 1. It supports parameter value history for easy auditing.
 1. CloudFormation supports creating SSM parameters and using dynamic references to retrieve parameter values and embed them into your template.
-1. You can pass more parameter values to a Lambda function via SSM Parameter Store than Lambda environment variables, which have a 4KB limit.
+1. You can pass more parameter values to a Lambda function via SSM Parameter Store than Lambda environment variables, which have a 4KB limit. Also, Lambda environment variables are not supported in all regions where Lambda is supported, e.g., China regions.
 
 SSM parameters allow you to share application resource attributes across stack templates and within your Lambda function code.
 
-Note, due to SSM Parameter Store's API throughput limits, it is important to use a caching client library when retrieving SSM parameters. For example, [aws-ssm-java-caching-client](https://github.com/awslabs/aws-ssm-java-caching-client) is an SSM Parameter Store caching client library for Java and [ssm-cache-python](https://github.com/alexcasalboni/ssm-cache-python) is an SSM Parameter Store caching client library for Python.
+Some things to note about using SSM Parameter Store:
+
+1. Due to SSM Parameter Store's API throughput limits, it is important to use a caching client library when retrieving SSM parameters. For example, [aws-ssm-java-caching-client](https://github.com/awslabs/aws-ssm-java-caching-client) is an SSM Parameter Store caching client library for Java and [ssm-cache-python](https://github.com/alexcasalboni/ssm-cache-python) is an SSM Parameter Store caching client library for Python.
+1. CloudFormation's `AWS::SSM::Parameter` resource type cannot be used to create SecureString (encrypted) parameters. While CloudFormation resource attributes are ok to store in plain text in SSM Parameter Store, if your template has sensitive data passed as a parameter which needs to be stored, you can store it in [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/) using the `AWS::SecretsManager::Secret` resource type.
 
 **Examples in this project:**
 
