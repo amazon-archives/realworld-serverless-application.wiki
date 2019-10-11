@@ -52,11 +52,11 @@ CloudWatch Insights provides insights to API performance and how customers are i
 "Top 10 API Latency Requests" allows you to understand which types of requests are experiencing highest latencies.
 
 ## CI (Continuous Integration)
-Serverless application [aws-sam-codebuild-ci](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~aws-sam-codebuild-ci) is used to setup CI for this GitHub repository using AWS CodeBuild. See the [readme](https://github.com/awslabs/aws-sam-codebuild-ci) of aws-sam-codebuild-ci for details on how to use it.
+Serverless application [aws-sam-codebuild-ci](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~aws-sam-codebuild-ci) is used to setup CI for this GitHub repository using AWS CodeBuild. You can follow the steps in the [readme](https://github.com/awslabs/aws-sam-codebuild-ci) of aws-sam-codebuild-ci to setup CI for your GitHub repository or your fork of realworld-serverless-application repository.
 
-aws-sam-codebuild-ci creates an AWS CodeBuild project. The project runs the build commands specified in [buildspec.yaml](../master/buildspec.yaml) that compile and run unit tests for the project when a PR is created or when a commit is pushed to master branch. 
+aws-sam-codebuild-ci application creates an AWS CodeBuild project. The project runs the build commands specified in [buildspec.yaml](../master/buildspec.yaml) that compile and run unit tests for the project when a PR is created or when a commit is pushed to master branch. 
 
-A PR can't be merged until the AWS CodeBuild project passes. This ensures the quality of the code submitted in the PR.
+Branch rule is set on master branch that a PR can't be merged until the AWS CodeBuild project passes. This ensures the quality of the code submitted in the PR.
 
 You can also see the AWS CodeBuild Badge on the [README](../master/README.md) file that shows the build status of master branch. This helps us ensure the quality of the code that is committed to master branch.
 
