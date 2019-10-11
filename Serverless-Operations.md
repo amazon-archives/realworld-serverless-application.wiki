@@ -63,7 +63,7 @@ You can also see the AWS CodeBuild Badge on the [README](../blob/master/README.m
 ## CD (Continuous Deployment)
 Serverless application [aws-sam-codepipeline-cd](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~aws-sam-codepipeline-cd) is used to setup CD for this GitHub repository using AWS CodePipeline. See the [readme](https://github.com/awslabs/aws-sam-codepipeline-cd) of aws-sam-codepipeline-cd for details on how to use it.
 
-In this repository, aws-sam-codepipeline-cd is used as a nested application in cicd template for each component. Each component has its own CD pipeline for deployment. Changes in a component only deploy in the component's pipeline and other components won't need a deployment. This can reduce the impact of a production deployment and also make it easier to deploy changes into multiple components independently.
+In this repository, aws-sam-codepipeline-cd is used as a nested application in cicd template for each component. Each component has its own CD pipeline for deployment that is created by the cicd template. Changes in a component only deploy in the component's pipeline and other components won't need a deployment. This can reduce the impact of a production deployment and also make it easier to deploy changes into multiple components independently.
 
 CICD template for each component:
 * Backend
