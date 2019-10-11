@@ -37,7 +37,7 @@ To build and deploy the service manually from your machine, you will also need t
 * Clone the source code from the GitHub repository
 * Run the following commands to build the source code:
 ```
-cd aws-serverless-app-repo-reference-static-website
+cd static-website
 npm install
 npm run ci
 cd ..
