@@ -2,8 +2,8 @@ Operations plays a vital role in a production service. In this project, we have 
 
 - [Alarms](#alarms)
 - [Dashboard](#dashboard)
-- [CI (Continuous Integration)](#post-deployment)
-- [CI (Continuous Integration)](#post-deployment)
+- [CI (Continuous Integration)](#ci-continuous-integration)
+- [CD (Continuous Deployment)](#cd-continuous-deployment)
 
 ## Alarms
 To view the alarms setup by the project deployment:
