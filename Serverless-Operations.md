@@ -52,7 +52,7 @@ CloudWatch Insights provides insights to API performance and how customers are i
 "Top 10 API Latency Requests" allows you to understand which types of requests are experiencing highest latencies.
 
 ## CI (Continuous Integration)
-Serverless application [aws-sam-codebuild-ci](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~aws-sam-codebuild-ci) is used to setup CI for this GitHub repository using AWS CodeBuild. You can follow the steps in the [readme](https://github.com/awslabs/aws-sam-codebuild-ci) of aws-sam-codebuild-ci to setup CI for your GitHub repository or your fork of realworld-serverless-application repository.
+Serverless application [aws-sam-codebuild-ci](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~aws-sam-codebuild-ci) is used to setup CI for this GitHub repository using AWS CodeBuild. You can follow the steps in the [README](https://github.com/awslabs/aws-sam-codebuild-ci) of aws-sam-codebuild-ci to setup CI for your GitHub repository or your fork of realworld-serverless-application repository.
 
 aws-sam-codebuild-ci application creates an AWS CodeBuild project. The project runs the build commands specified in [buildspec.yaml](../blob/master/buildspec.yaml) that compile and run unit tests for the project when a PR is created or when a commit is pushed to master branch. 
 
@@ -61,11 +61,11 @@ Branch rule is set on master branch that a PR can't be merged until the AWS Code
 You can also see the AWS CodeBuild Badge on the [README](../blob/master/README.md) file that shows the build status of master branch. This helps us ensure the quality of the code that is committed to master branch.
 
 ## CD (Continuous Deployment)
-Serverless application [aws-sam-codepipeline-cd](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~aws-sam-codepipeline-cd) is used to setup CD for this GitHub repository using AWS CodePipeline. See the [readme](https://github.com/awslabs/aws-sam-codepipeline-cd) of aws-sam-codepipeline-cd for details on how to use it.
+Serverless application [aws-sam-codepipeline-cd](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~aws-sam-codepipeline-cd) is used to setup CD for this GitHub repository using AWS CodePipeline. See the [README](https://github.com/awslabs/aws-sam-codepipeline-cd) of aws-sam-codepipeline-cd for details on how to use it.
 
 In this repository, aws-sam-codepipeline-cd is used as a nested application in a template template.yaml under `sam/cicd` folder for each component. Each component has its own CD pipeline for deployment that is created by the cicd template. Changes in a component only deploy in the component's pipeline and other components won't need a deployment. This can reduce the impact of a production deployment and also make it easier to deploy changes into multiple components independently.
 
-When a change is pushed to master branch, the CD pipeline for the component will automatically builds the code based on buildspec.yaml([example](../blob/master/backend/buildspec.yaml)) in the component, run integration tests for the component based on buildspec-integ-tests.yaml([example](../blob/master/backend/buildspec-integ-tests.yaml)) in the component if applicable and deploy the component.
+When a change is pushed to the master branch, the CD pipeline for the component will automatically builds the code based on buildspec.yaml([example](../blob/master/backend/buildspec.yaml)) in the component, run integration tests for the component based on buildspec-integ-tests.yaml([example](../blob/master/backend/buildspec-integ-tests.yaml)) in the component if applicable and deploy the component.
 
 CICD template for each component:
 * [Backend](../blob/master/backend/sam/cicd/template.yaml)
