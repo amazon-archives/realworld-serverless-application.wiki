@@ -1,5 +1,10 @@
 Operations plays a vital role in a production service. In this project, we have captured how we, at AWS, implement operational best practices, such as setting up alarms, dashboards, and CI/CD pipelines. When you deploy the project following the Quickstart guide, the operations component will be deployed automatically in your AWS account. We will leverage [Amazon Cloudwatch](https://aws.amazon.com/cloudwatch/) for alarms and dashboards and [AWS CodePipeline](https://aws.amazon.com/codepipeline/) for CI/CD pipelines. You can follow the steps laid out in this walkthrough to learn more.  
 
+- [Alarms](#alarms)
+- [Dashboard](#dashboard)
+- [CI (Continuous Integration)](#post-deployment)
+- [CI (Continuous Integration)](#post-deployment)
+
 ## Alarms
 To view the alarms setup by the project deployment:
 1. Login to your AWS account that you deployed the project to. If you have not deployed the project, check [Quick Start](./Quick-Start).
