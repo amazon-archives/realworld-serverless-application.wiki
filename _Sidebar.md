@@ -1,7 +1,7 @@
 Content
 1. [Quick Start](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Quick-Start)
 1. Walkthroughs
-   1. [Back-end] (https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Back-end)
+   1. [Back-end](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Back-end)
    1. Serverless Event-Driven Architecture
    1. [Serverless Operations](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Serverless-Operations)
 1. [Architecture, Patterns, and Best Practices](https://github.com/awslabs/aws-serverless-app-repo-reference-implementation/wiki/Architecture,-Patterns,-and-Best-Practices)
