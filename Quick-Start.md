@@ -2,7 +2,7 @@ The Quickstart guide is meant to help you get started. By using one of the appro
 
 - [1-click Deploy](#1-click-deploy)
 - [Manually Deploy from Source](#manually-deploy-from-source)
-- [After Deployment](#after-deployment)
+- [Post Deployment](#post-deployment)
 
   
 
@@ -64,9 +64,10 @@ Run the following AWS CLI command to deploy the packaged templates to your AWS a
 ```bash
 aws cloudformation deploy --template-file target/sam/app/packaged-template.yaml --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --stack-name <your-stack-name>
 ```
-You can now access the service APIs via the static website. The URL of the static website is available in the output section of the deployed CloudFormation stack. Go to the CloudFormation console and click on your root stack. At the top, you will see an Outputs tab that will display the URL you can use to access the static website.
 
 ## Post Deployment
+The deployment takes around ~10 minutes to complete. Once completed, you can access the service APIs via the static website. The URL of the static website is available in the output section of the deployed CloudFormation stack. Go to the CloudFormation console and click on your root stack. At the top, you will see an Outputs tab that will display the URL you can use to access the static website.
+
 To learn more about the modules, you can read through their documentation and see the following walkthroughs:
 * Frontend and Backend
 * [Operations](./Serverless-Operations)
