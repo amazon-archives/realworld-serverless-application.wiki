@@ -15,6 +15,7 @@ A quick word about JAX-RS (and Jersey)
 
 > _JAX-RS (Java API for RESTful Web Services) is a Java programming language API spec that provides support in creating web services according to the Representational State Transfer architectural pattern. *Jersey*, the reference implementation of JAX-RS, implements support for the annotations defined in JSR 311, making it easy for developers to build RESTful web services by using the Java programming language._
 
+## Code Snippets
 Let’s walk through a few sections of code that help show how requests get routed and then processed by the appropriate Java methods of the application. It will be helpful to see how we used existing Java frameworks to help developers stay focused on writing just the business logic of the application. 
 
 The code snippet below shows JAX-RS annotations defined for the create-application API in the ApplicationsApi Java Interface generated from the [API spec](https://github.com/awslabs/realworld-serverless-application/blob/master/backend/swagger/api.yaml).
@@ -108,3 +109,9 @@ public class ApiLambdaHandler implements RequestStreamHandler {
   }
 }
 ```
+## Application Templates
+For deployment to AWS, we use [AWS Serverless Application Model (SAM)](https://github.com/awslabs/serverless-application-model), which provides shorthand syntax to express functions, APIs, databases, and event source mappings. These templates can be deployed manually or as part of an automated pipeline. When organizing our templates, we adopted two key best practices learned over the years at AWS: nested stacks and parameter referencing:
+
+1) *Nested stacks* make the templates reusable across different stacks. As your infrastructure grows, common patterns can be converted into templates, and these templates can be defined as resources in other templates. In this project, we have added a root level SAM template called template.yaml for each component. Within that template, nested templates, such as database.template.yaml and api.template.yaml, are defined as resources. These nested templates, in turn, define the specific resources required by the component, such as an API Gateway API and a DynamoDB table. 
+
+2) For *parameter referencing* we used [AWS Systems Manager Parameter store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html), which allows configurable parameters to be stored in a parameter store and referenced inside a SAM template. A parameter store also allows referencing these directly inside Lambda functions instead of passing them as environment variables. It allows managing the configuration values independent of your service deployment.
