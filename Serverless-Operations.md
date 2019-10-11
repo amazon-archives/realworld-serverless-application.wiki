@@ -65,13 +65,25 @@ Serverless application [aws-sam-codepipeline-cd](https://serverlessrepo.aws.amaz
 
 In this repository, aws-sam-codepipeline-cd is used as a nested application in a template template.yaml under `sam/cicd` folder for each component. Each component has its own CD pipeline for deployment that is created by the cicd template. Changes in a component only deploy in the component's pipeline and other components won't need a deployment. This can reduce the impact of a production deployment and also make it easier to deploy changes into multiple components independently.
 
+When a change is pushed to master branch, the CD pipeline for the component will automatically builds the code based on buildspec.yaml([example](../blob/master/backend/buildspec.yaml)) in the component, run integration tests for the component based on buildspec-integ-tests.yaml([example](../blob/master/backend/buildspec-integ-tests.yaml)) in the component if applicable and then deploy the component.
+
 CICD template for each component:
 * [Backend](../blob/master/backend/sam/cicd/template.yaml)
 * [Website](../blob/master/static-website/sam/cicd/template.yaml)
 * [Ops](../blob/master/ops/sam/cicd/template.yaml)
 * [Analytics](../blob/master/analytics/sam/cicd/template.yaml)
 
-You can deploy the CICD template into your account to setup CD for your fork of realworld-serverless-application. Here are the steps to deploy the CICD template into your account:
+Here are the steps to deploy the CICD template for a component into your account and setup CD for your fork of realworld-serverless-application:
+1. Create a fork of realworld-serverless-application by clicking the Fork button on top-right of the repository page.
+1. Create GitHub OAuth token by following the instructions [here](https://github.com/awslabs/aws-sam-codepipeline-cd/blob/master/README.md#creating-a-github-oauth-token)
+1. Run the following AWS CLI command to save your GitHub OAuth token in [AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/)
+```
+aws secretsmanager create-secret --name GitHubOAuthToken --secret-string <your github oauth token>
+```
+1. Run the following AWS CLI command to deploy the CICD template into your account and setup CD for your fork of realworld-serverless-application. <component> can be backend, ops, static-website or analytics
+```
+aws cloudformation deploy --template-file <component>/sam/cicd/template.yaml --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --stack-name <your-stack-name>
+```
 
 
 
