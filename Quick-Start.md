@@ -33,6 +33,11 @@ To build and deploy the service manually from your machine, you will also need t
  - Vue CLI references ([install](https://cli.vuejs.org/guide/installation.html))
  - AWS CLI references ([install](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) and [configure](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html))
 
+#### Versions
+The project only builds and runs on Java8 and Node.js10. If you have other versions of Java or Node.js, you will need to download the configure Java8 and Node.js10.
+
+The minimum version requirement for AWS CLI is 1.16.66. 
+
 ### 1. Build
 * Clone the source code from the GitHub repository
 * Run the following commands to build the source code:
