@@ -1,4 +1,4 @@
-Welcome to the aws-serverless-app-repo-reference-implementation wiki!
+Welcome to the realworld-serverless-application wiki!
 
 This project is an adaptation of the AWS Serverless Application Repository. It's primary objective is to serve as a case study of how to build a production grade service using a combination of serverless technologies and approaches. It includes the architectures, project layout, implementation details and tools used to build the AWS Serverless Application Repository.
 
