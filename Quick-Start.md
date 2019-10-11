@@ -10,7 +10,7 @@ The Quickstart guide is meant to help you get started. By using one of the appro
 To make it easy to deploy the service and see how it works, we have published the service, including all the modules in the repository, as a serverless application on AWS Serverless Application Repository. Follow the steps below to deploy this application in your AWS account:
 
 1. [Create an AWS account](https://portal.aws.amazon.com/gp/aws/developer/registration/index.html) if you do not already have one and login
-1. Go to this app's page on the [Serverless Application Repository]() (TODO: link) and click "Deploy"
+1. Go to this app's page on the [Serverless Application Repository](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~realworld-serverless-application) and click "Deploy"
 1. Provide the required app parameters and click "Deploy"
 
 ### Parameters
