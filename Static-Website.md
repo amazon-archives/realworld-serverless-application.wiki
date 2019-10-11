@@ -18,7 +18,7 @@ User authentication for this application is handled by Amazon Cognito. The backe
 
 Native Vue.js components provided by the [Amplify framework](https://aws.amazon.com/amplify/framework/) are used to render the UI for common user flows like sign in, sign up, and password reset.
 
-TODO: sign in screenshot
+![Sign-in Screenshot](https://github.com/awslabs/realworld-serverless-application/blob/76bfb3f9333d8a4d6a426726815603c8e8519d12/static-website/images/sign-in.png)
 
 ## Deployment to S3
 
@@ -29,20 +29,6 @@ The Vue.js app is built into static html, css, and javascript asset files. These
 1. The Lambda function is setup as the target for a CloudFormation [custom resource](https://github.com/awslabs/realworld-serverless-application/blob/53a1d8c4614dc1fe9228ee932cda4b20e50ac85c/static-website/sam/app/template.yaml#L78-L104), which invokes the Lambda function to upload the assets to the S3 bucket.
 1. The deploy-to-s3 app also supports string substitution, which allows us to [pass references](https://github.com/awslabs/realworld-serverless-application/blob/53a1d8c4614dc1fe9228ee932cda4b20e50ac85c/static-website/sam/app/template.yaml#L91-L98) like the backend endpoint into the web app's [javascript code](https://github.com/awslabs/realworld-serverless-application/blob/53a1d8c4614dc1fe9228ee932cda4b20e50ac85c/static-website/src/config.js#L7-L11).
 
-## CI (Continuous Integration)
+## Integration Tests
 
-Serverless application [aws-sam-codebuild-ci](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~aws-sam-codebuild-ci) is used to setup CI for this GitHub repository using AWS CodeBuild. You can follow the steps in the [README](https://github.com/awslabs/aws-sam-codebuild-ci) of aws-sam-codebuild-ci to setup CI for your GitHub repository or your fork of realworld-serverless-application repository.
-
-aws-sam-codebuild-ci application creates an AWS CodeBuild project. The project runs the build commands specified in [buildspec.yaml](https://github.com/awslabs/realworld-serverless-application/blob/2d9985d6bee11cd685c4049b00bcd1d389e19195/static-website/buildspec.yaml) that compile and run unit tests for the project when a PR is created or when a commit is pushed to master branch.
-
-Branch rule is set on master branch that a PR can't be merged until the AWS CodeBuild project passes. This ensures the quality of the code submitted in the PR.
-
-You can also see the AWS CodeBuild Badge on the [README](../blob/master/README.md) file that shows the build status of master branch. This helps us ensure the quality of the code that is committed to master branch.
-
-## CD (Continuous Deployment)
-
-Serverless application [aws-sam-codepipeline-cd](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~aws-sam-codepipeline-cd) is used to setup CD for this GitHub repository using AWS CodePipeline. See the [README](https://github.com/awslabs/aws-sam-codepipeline-cd) of aws-sam-codepipeline-cd for details on how to use it.
-
-In this repository, aws-sam-codepipeline-cd is used as a nested application in a template template.yaml under `sam/cicd` folder for each component. Each component has its own CD pipeline for deployment that is created by the cicd template. Changes in a component only deploy in the component's pipeline and other components won't need a deployment. This can reduce the impact of a production deployment and also make it easier to deploy changes into multiple components independently.
-
-When a change is pushed to the master branch, the CD pipeline for the component will automatically build the code based on buildspec.yaml([example](../blob/master/static-website/buildspec.yaml)) in the component, run integration tests for the component based on buildspec-integ-tests.yaml([example](../blob/master/static-website/buildspec-integ-tests.yaml)) in the component if applicable and deploy the component.
+The static website integration tests use Nightwatch.js to test the web app using Chrome and Firefox browsers. The integration tests are run by AWS CodeBuild as part of the [CD pipeline](https://github.com/awslabs/realworld-serverless-application/wiki/CI-CD#cd). AWS CodeBuild runs the commands defined in [buildspec-integ-test.yaml](https://github.com/awslabs/realworld-serverless-application/blob/9215b06e09e04fdc348fcd51cb8e0d4245657303/static-website/buildspec-integ-test.yaml), which [deploys an instance of the backend](https://github.com/awslabs/realworld-serverless-application/blob/9215b06e09e04fdc348fcd51cb8e0d4245657303/static-website/buildspec-integ-test.yaml#L15), [deploys an instance of the website](https://github.com/awslabs/realworld-serverless-application/blob/9215b06e09e04fdc348fcd51cb8e0d4245657303/static-website/buildspec-integ-test.yaml#L17), and [runs end-to-end tests in Chrome and Firefox](https://github.com/awslabs/realworld-serverless-application/blob/9215b06e09e04fdc348fcd51cb8e0d4245657303/static-website/buildspec-integ-test.yaml#L21-L24). Once the tests are finished, it [best-effort deletes the test stacks](https://github.com/awslabs/realworld-serverless-application/blob/9215b06e09e04fdc348fcd51cb8e0d4245657303/static-website/buildspec-integ-test.yaml#L30-L31) that were created.
