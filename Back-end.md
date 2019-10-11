@@ -38,6 +38,7 @@ public interface ApplicationsApi {
     Application createApplication(@Valid CreateApplicationInput body);
 ```
 
+
 The `ApplicationService `class contains all business logic for the APIs. This class implements the methods defined by the `ApplicationsApi `Java interface. The code snippet below shows the implementation of the create-application API: a simple Java method that accepts the  `CreateApplicationInput  `[POJO](https://en.wikipedia.org/wiki/Plain_old_Java_object)as input to process the request for creating an application.
 
 ```java
@@ -71,3 +72,39 @@ The `ApplicationService `class contains all business logic for the APIs. This cl
 Finally, the code snippet below shows how Amazon API Gateway requests get routed (from the Lambda handler) to the appropriate Java methods in the `ApplicationService `class. 
 
 As mentioned earlier, the project uses the Jersey framework (an implementation of JAX-RS). The `ApplicationService  `class is registered with `ResourceConfig `(a Jersey Application) so that Jersey can forward REST calls to the appropriate methods in `ApplicationService `class. The API requests get sent to Jersey via the `JerseyLambdaContainerHandler  `middle ware component that natively supports API Gateway's proxy integration models for requests and responses. This middle ware component is part of the open source [AWS Serverless Java Container](https://github.com/awslabs/aws-serverless-java-container) framework which provides Java wrappers to run Jersey, Spring, Spark, and other Java-based framework apps inside AWS Lambda.
+
+```java
+/**
+ * API Lambda handler. This is the entry point for the API Lambda.
+ */
+public class ApiLambdaHandler implements RequestStreamHandler {
+  private static final ResourceConfig jerseyApplication = new ResourceConfig()
+        .registerClasses(ApplicationsService.class, ApiExceptionMapper.class,
+                CorsHeadersResponseFilter.class)
+        .register(JacksonFeature.class)
+        .register(new AbstractBinder() {
+          @Override
+          protected void configure() {
+            bindFactory(DynamoDbClientFactory.class)
+                  .to(DynamoDbClient.class).in(Singleton.class);
+            bindFactory(SsmConfigProviderFactory.class)
+                  .to(ConfigProvider.class).in(Singleton.class);
+            bindFactory(KmsClientFactory.class)
+                  .to(KmsClient.class).in(Singleton.class);
+            bind(PaginationTokenSerializer.class)
+                  .to(new TypeLiteral<TokenSerializer<Map<String, AttributeValue>>>() {
+                  })
+                  .in(Singleton.class);
+          }
+        });
+
+  private static final JerseyLambdaContainerHandler<AwsProxyRequest, AwsProxyResponse> handler
+        = JerseyLambdaContainerHandler.getAwsProxyHandler(jerseyApplication);
+
+  @Override
+  public void handleRequest(InputStream inputStream, OutputStream outputStream, Context context)
+        throws IOException {
+    handler.proxyStream(inputStream, outputStream, context);
+  }
+}
+```
