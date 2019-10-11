@@ -16,7 +16,7 @@ You will be able to sign up a new user and then create/update/delete application
 
 User authentication for this application is handled by Amazon Cognito. The backend service [creates a Cognito user pool](https://github.com/awslabs/realworld-serverless-application/blob/53a1d8c4614dc1fe9228ee932cda4b20e50ac85c/backend/sam/app/api.template.yaml#L56-L72), which is a user directory in Amazon Cognito. The web app's CloudFormation template [creates a Cognito user pool client](https://github.com/awslabs/realworld-serverless-application/blob/53a1d8c4614dc1fe9228ee932cda4b20e50ac85c/static-website/sam/app/template.yaml#L105-L113) that the web app uses to make calls to Cognito to handle user sign up and sign in.
 
-Native Vue.js components provided by the [amplify framework](https://aws.amazon.com/amplify/framework/) are used to render the UI for common user flows like sign in, sign up, and password reset.
+Native Vue.js components provided by the [Amplify framework](https://aws.amazon.com/amplify/framework/) are used to render the UI for common user flows like sign in, sign up, and password reset.
 
 TODO: sign in screenshot
 
