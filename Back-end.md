@@ -19,3 +19,53 @@ Let’s walk through a few sections of code that help show how requests get rout
 
 The code snippet below shows JAX-RS annotations defined for the create-application API in the ApplicationsApi Java Interface generated from the [API spec](https://github.com/awslabs/realworld-serverless-application/blob/master/backend/swagger/api.yaml).
 
+```java
+@javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaJAXRSSpecServerCodegen", date = "2019-10-10T15:53:41.375-07:00[America/Los_Angeles]")
+public interface ApplicationsApi {
+
+    @POST
+    @Consumes({ "application/json" })
+    @Produces({ "application/json" })
+    @Operation(summary = "", description = "", security = {
+        @SecurityRequirement(name = "cognitoAuthorizer")    }, tags={  })
+        @ApiResponses(value = { 
+        @ApiResponse(responseCode = "201", description = "Successfully Created an application.", content = @Content(schema = @Schema(implementation = Application.class))),
+        @ApiResponse(responseCode = "400", description = "Bad Request Exception", content = @Content(schema = @Schema(implementation = BadRequestException.class))),
+        @ApiResponse(responseCode = "401", description = "Unauthorized Exception", content = @Content(schema = @Schema(implementation = UnauthorizedException.class))),
+        @ApiResponse(responseCode = "409", description = "Conflict Exception", content = @Content(schema = @Schema(implementation = ConflictException.class))),
+        @ApiResponse(responseCode = "429", description = "Too Many Requests Exception", content = @Content(schema = @Schema(implementation = TooManyRequestsException.class))),
+        @ApiResponse(responseCode = "500", description = "Internal Server Error", content = @Content(schema = @Schema(implementation = InternalServerErrorException.class))) })
+    Application createApplication(@Valid CreateApplicationInput body);
+```
+
+The `ApplicationService `class contains all business logic for the APIs. This class implements the methods defined by the `ApplicationsApi `Java interface. The code snippet below shows the implementation of the create-application API: a simple Java method that accepts the  `CreateApplicationInput  `[POJO](https://en.wikipedia.org/wiki/Plain_old_Java_object)as input to process the request for creating an application.
+
+```java
+
+  @Override
+  public Application createApplication(final CreateApplicationInput createApplicationInput) {
+    log.info("Creating application with input {}", createApplicationInput);
+    ApplicationRecord applicationRecord = modelMapper.map(createApplicationInput,
+          ApplicationRecord.class);
+    applicationRecord.setCreatedAt(Instant.now(clock));
+    applicationRecord.setVersion(1L);
+    applicationRecord.setUserId(securityContext.getUserPrincipal().getName());
+    try {
+      dynamodb.putItem(PutItemRequest.builder()
+            .tableName(tableName)
+            .item(applicationRecord.toAttributeMap())
+            .conditionExpression(
+                  String.format("attribute_not_exists(%s) AND attribute_not_exists(%s)",
+                        ApplicationRecord.USER_ID_ATTRIBUTE_NAME,
+                        ApplicationRecord.APPLICATION_ID_ATTRIBUTE_NAME))
+            .build());
+    } catch (ConditionalCheckFailedException e) {
+      throw new ConflictApiException(new ConflictException()
+            .errorCode("ApplicationAlreadyExist")
+            .message(String.format("Application %s already exists.",
+                  createApplicationInput.getApplicationId())));
+    }
+    return modelMapper.map(applicationRecord, Application.class);
+  }
+```
+
