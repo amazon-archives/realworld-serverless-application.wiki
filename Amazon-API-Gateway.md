@@ -1,6 +1,43 @@
 This application uses [Amazon API Gateway](https://aws.amazon.com/api-gateway/) for the backend REST API. Each REST endpoint is configured to invoke an [AWS Lambda](https://aws.amazon.com/lambda/) function to process each request. This page includes patterns and best practices for working with Amazon API Gateway that are used in this application.
 
-## Enable API Logging
+## Define your API using OpenAPI 3
+
+[OpenAPI](https://swagger.io/docs/specification/about/) is an API description format for REST APIs. It allows you to define your API endpoints, operations, and authentication methods in a single, declarative file. Defining your API using OpenAPI has several advantages:
+
+1. OpenAPI is an open standard and includes useful tooling support, such as [an editor](https://swagger.io/tools/swagger-editor/) and [code generation tools](https://swagger.io/tools/swagger-codegen/) for generating language-specific code to support implementing the API.
+1. Amazon API Gateway natively supports creating a REST API from an OpenAPI 3 definition. Amazon API Gateway has also extended the OpenAPI format, which allows defining Amazon API Gateway specific information in the same OpenAPI definition file.
+
+### Use Amazon API Gateway OpenAPI extensions
+
+Amazon API Gateway provides extensions to the OpenAPI specification allowing you to define API integrations, authorizers, and request validation.
+
+**Examples in this project:**
+
+1. [Map an API operation to the Lambda function](https://github.com/awslabs/realworld-serverless-application/blob/850ddf56764e59e1dd4ca2c40fd5bc8130061313/backend/swagger/api.yaml#L76-L81) that should be invoked to process the operation.
+1. [Define constraints on API input parameters](https://github.com/awslabs/realworld-serverless-application/blob/850ddf56764e59e1dd4ca2c40fd5bc8130061313/backend/swagger/api.yaml#L380-L389) and then [enable API Gateway request validation](https://github.com/awslabs/realworld-serverless-application/blob/850ddf56764e59e1dd4ca2c40fd5bc8130061313/backend/swagger/api.yaml#L9-L14). API Gateway will automatically check API inputs based on the constraints defined in the OpenAPI definition and if validation fails, it will automatically return a 400 error back to the client without invoking your Lambda function to process the request. Caveat: You must [specify an error message](https://github.com/awslabs/realworld-serverless-application/blob/850ddf56764e59e1dd4ca2c40fd5bc8130061313/backend/swagger/api.yaml#L17-L20) for the case where the request body contains the validation error, otherwise the client will receive a generic, unhelpful error message.
+
+### Use `AWS::Serverless::Api` in your CloudFormation template
+
+`AWS::Serverless::Api` is a special resource type provided by [AWS SAM](https://aws.amazon.com/serverless/sam/), which simplifies configuration of API Gateway REST APIs when using AWS CloudFormation. When using `AWS::Serverless::Api`, there are additional best practices to note:
+
+1. When authoring your own OpenAPI document, put it in a separate file and use the CloudFormation-provided `AWS::Include` transform to include it in the DefinitionBody property of the `AWS::Serverless::Api` resource. The primary advantage to doing this is it allows you to use CloudFormation intrinsic functions within your OpenAPI document, which is very useful for Amazon API Gateway extensions that require region and accountId information. Another advantage to doing this is having your OpenAPI definition in its own file makes it easy to pass it to swagger codegen to generate code from it.
+1. Explicitly set the OpenApiVersion property of `AWS::Serverless::Api` to the OpenAPI version you are using, even though it's already specified as part of the OpenAPI document. This is required to opt in to a [SAM bugfix](https://github.com/awslabs/serverless-application-model/issues/191#issuecomment-515589603).
+
+**Examples in this project:**
+
+1. [Using AWS::Serverless::Api](https://github.com/awslabs/realworld-serverless-application/blob/850ddf56764e59e1dd4ca2c40fd5bc8130061313/backend/sam/app/api.template.yaml#L29) to define a REST API.
+1. OpenAPI document is [in a separate file](https://github.com/awslabs/realworld-serverless-application/blob/850ddf56764e59e1dd4ca2c40fd5bc8130061313/backend/swagger/api.yaml) and then [included into the template](https://github.com/awslabs/realworld-serverless-application/blob/850ddf56764e59e1dd4ca2c40fd5bc8130061313/backend/sam/app/api.template.yaml#L32-L36) using `AWS::Include`. Doing this allows the [use of CloudFormation intrinsic functions](https://github.com/awslabs/realworld-serverless-application/blob/850ddf56764e59e1dd4ca2c40fd5bc8130061313/backend/swagger/api.yaml#L78) within the OpenAPI document.
+1. [Setting the OpenApiVersion property](https://github.com/awslabs/realworld-serverless-application/blob/850ddf56764e59e1dd4ca2c40fd5bc8130061313/backend/sam/app/api.template.yaml#L51) on `AWS::Serverless::Api`.
+
+## Set API throttling limits
+
+Set throttling limits on your REST API to prevent callers from abusing your service. One of the primary benefits of serverless is it can seamlessly scale to any volume and you only pay for what you use. However, if someone abuses your service and calls your API at a very high volume, this can drive your costs up. Prevent this by setting throttling limits on your API.
+
+**Examples in this project:**
+
+1. [Setting API throttling limits](https://github.com/awslabs/realworld-serverless-application/blob/850ddf56764e59e1dd4ca2c40fd5bc8130061313/backend/sam/app/api.template.yaml#L46-L47)
+
+## Enable API logging
 
 Amazon API Gateway supports two types of API logging in CloudWatch: execution logging and access logging.
 
