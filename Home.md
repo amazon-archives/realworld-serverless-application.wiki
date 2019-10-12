@@ -4,7 +4,7 @@ This project is an adaptation of the [AWS Serverless Application Repository](htt
 
 ## What is in it
 
-1) A request-response backend component that uses AWS Lambda and API Gateway to support 5 APIs: CreateApplication, GetApplication, UpdateApplication, DeleteApplication, and ListApplications
+1) A backend component that uses AWS Lambda and API Gateway to support 5 REST APIs: CreateApplication, GetApplication, UpdateApplication, DeleteApplication, and ListApplications
 2) A frontend website component hosted on S3 with authentication and authorization provided by [Amazon Cognito](https://aws.amazon.com/cognito/).
 3) An operations (DevOps) component providing alarms and dashboards provided by [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/).
 4) An analytics component that provides ad hoc service data queries provided by [Amazon Athena](https://aws.amazon.com/athena/).
