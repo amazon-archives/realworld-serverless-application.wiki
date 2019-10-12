@@ -12,5 +12,4 @@ Content
    1. [DynamoDB](https://github.com/awslabs/realworld-serverless-application/wiki/DynamoDB)
    1. [Amazon API Gateway](https://github.com/awslabs/realworld-serverless-application/wiki/Amazon-API-Gateway)
    1. [AWS Lambda](https://github.com/awslabs/realworld-serverless-application/wiki/AWS-Lambda)
-   1. [AWS SAM](https://github.com/awslabs/realworld-serverless-application/wiki/AWS-SAM)
    1. [Operations (DevOps)](https://github.com/awslabs/realworld-serverless-application/wiki/Operations-(DevOps))
