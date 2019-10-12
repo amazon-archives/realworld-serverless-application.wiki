@@ -20,7 +20,10 @@ Amazon API Gateway provides extensions to the OpenAPI specification allowing you
 
 `AWS::Serverless::Api` is a special resource type provided by [AWS SAM](https://aws.amazon.com/serverless/sam/), which simplifies configuration of API Gateway REST APIs when using AWS CloudFormation. When using `AWS::Serverless::Api`, there are additional best practices to note:
 
-1. When authoring your own OpenAPI document, put it in a separate file and use the CloudFormation-provided `AWS::Include` transform to include it in the DefinitionBody property of the `AWS::Serverless::Api` resource. The primary advantage to doing this is it allows you to use CloudFormation intrinsic functions within your OpenAPI document, which is very useful for Amazon API Gateway extensions that require region and accountId information. Another advantage to doing this is having your OpenAPI definition in its own file makes it easy to pass it to swagger codegen to generate code from it.
+1. When authoring your own OpenAPI document, put it in a separate file and use the CloudFormation-provided `AWS::Include` transform to include it in the DefinitionBody property of the `AWS::Serverless::Api` resource. This has multiple advantages:
+   1. It allows you to use CloudFormation intrinsic functions within your OpenAPI document, which is very useful for Amazon API Gateway extensions that require region and accountId information.
+   1. Having your OpenAPI definition in its own file makes it easy to pass it to tools like swagger codegen to generate code from the definition.
+   1. AWS SAM has some convenience features, such as adding CORS and authorizer support, where it needs access to make updates to your OpenAPI document during deployment. Normally, defining the OpenAPI document in a separate file means you can't use these SAM features. However, if you use `AWS::Include`, SAM will still be able to access to modify the OpenAPI definition at deployment time so these features are still available to you.
 1. Explicitly set the OpenApiVersion property of `AWS::Serverless::Api` to the OpenAPI version you are using, even though it's already specified as part of the OpenAPI document. This is required to opt in to a [SAM bugfix](https://github.com/awslabs/serverless-application-model/issues/191#issuecomment-515589603).
 
 **Examples in this project:**
