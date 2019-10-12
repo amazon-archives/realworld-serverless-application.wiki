@@ -1,8 +1,4 @@
-**Note:** If you are new to [AWS CloudFormation](https://aws.amazon.com/cloudformation/), you may want to read [this introduction page](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) from the AWS CloudFormation User Guide before continuing with this section.
-
-Each key component of the application (static-website, backend, ops, analytics) is organized into a separate top-level CloudFormation stack.
-
-Although the Quick Start provides a single template that deploys all of the components together, in a real production setting, each component stack should be managed and deployed via separate deployment pipelines. This keeps the component stacks loosely coupled from one another, allowing different deployment strategies to be used for each. For example, you should configure the backend pipeline to deploy changes slowly and gradually to production stages in order to minimize blast radius of any potential bad changes. However, you would likely want to configure the ops pipeline to deploy faster so alarm or dashboard updates can be applied quickly.
+This application uses [AWS CloudFormation](https://aws.amazon.com/cloudformation/) to define and deploy the application to AWS. This page includes patterns and best practices for working with CloudFormation that are used in this application. Note, if you are new to AWS CloudFormation, you may want to read [this introduction page](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) from the AWS CloudFormation User Guide before continuing.
 
 ## Organize resources into nested stacks
 
