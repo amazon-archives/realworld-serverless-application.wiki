@@ -20,7 +20,7 @@ The Analytics component sets up a Firehose delivery stream configured to output 
 
 To get started, navigate to the [Athena console](https://console.aws.amazon.com/athena/home), and select the `realworld_serverless_application_analytics_*` database from the list.
 
-Run the following query first to load new partitions:
+Run the following query first to load new data partitions:
 ```sql
 MSCK REPAIR TABLE applications;
 ```
