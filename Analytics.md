@@ -5,7 +5,7 @@ Data is stored in S3. Files will look like the following:
 
 `Applications/year=2019/month=10/day=11/hour=16/realworld-serverless-application-analytic-Firehose-12J7YC29T8FAY-1-2019-10-11-16-58-58-c0068baf-ab5b-4a61-a9a7-1e100983c696.parquet`
 
-There are 2 key optimizations in the way the data is stored:
+There are 2 important optimizations in the way the data is stored:
 
 1. **Data is partitioned by time.**
 The `year=2019` style of prefixes are used to partition the data by time. 
