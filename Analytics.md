@@ -18,7 +18,7 @@ The Analytics component sets up Firehose delivery stream configured to output th
 
 ## Using Athena to analyze the data
 
-To get started, navigate to the [Athena console](https://console.aws.amazon.com/athena/home), and select the `realworld_serverless_application_analytics` database from the list.
+To get started, navigate to the [Athena console](https://console.aws.amazon.com/athena/home), and select the `realworld_serverless_application_analytics_*` database from the list.
 
 Run the following query first to load new partitions:
 ```sql
