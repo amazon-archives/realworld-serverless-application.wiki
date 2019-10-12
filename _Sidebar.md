@@ -8,9 +8,8 @@ Content
    1. [Analytics](https://github.com/awslabs/realworld-serverless-application/wiki/Analytics)
    1. [CI/CD](https://github.com/awslabs/realworld-serverless-application/wiki/CI-CD)
 1. Patterns and Best Practices
-   1. [CloudFormation Stack Layout](https://github.com/awslabs/realworld-serverless-application/wiki/CloudFormation-Stack-Layout)
-   1. [CloudFormation Patterns and Best Practices](https://github.com/awslabs/realworld-serverless-application/wiki/CloudFormation-Patterns-and-Best-Practices)
-   1. [Database](https://github.com/awslabs/realworld-serverless-application/wiki/Database)
+   1. [CloudFormation](https://github.com/awslabs/realworld-serverless-application/wiki/CloudFormation)
+   1. [DynamoDB](https://github.com/awslabs/realworld-serverless-application/wiki/DynamoDB)
    1. [Serverless API](https://github.com/awslabs/realworld-serverless-application/wiki/Serverless-API)
    1. [Application Logic](https://github.com/awslabs/realworld-serverless-application/wiki/Application-Logic)
    1. [AWS SAM](https://github.com/awslabs/realworld-serverless-application/wiki/AWS-SAM)
