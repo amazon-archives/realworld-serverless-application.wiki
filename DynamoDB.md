@@ -1,4 +1,4 @@
-This application uses [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) as the backend database supporting the REST API. DynamoDB is a great choice for serverless APIs, because it is feature-rich and delivers single-digit millisecond performance at any scale. The DynamoDB Developer Guide already includes an extensive [best practices](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html) section, so this page will focus on specific best practices used by this application specifically.
+This application uses [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) as the backend database supporting the REST API. DynamoDB is a great choice for serverless APIs, because it is feature-rich and delivers single-digit millisecond performance at any scale. The DynamoDB Developer Guide already includes an extensive [best practices](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html) section, so this page will focus on specific best practices used by this application.
 
 ## Configure auto-scaling
 
