@@ -14,7 +14,7 @@ Partitioning reduces the amount of data that has to be scanned to execute Athena
 2. **Data is stored in .parquet files.**
 Parquet is a columnar data storage format of the Apache Hadoop ecosystem. It provides efficient data compression and enhanced performance to handle complex data in bulk. Parquet files are drastically smaller than JSON text files. Using parquet reduces storage and query costs.
 
-The Analytics component sets up Firehose delivery stream configured to output the files in the format described above.
+The Analytics component sets up a Firehose delivery stream configured to output the files in the format described above.
 
 ## Using Athena to analyze the data
 
