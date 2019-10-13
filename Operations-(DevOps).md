@@ -19,3 +19,11 @@ For asynchronous Lambda functions, e.g., those triggered by an S3 bucket write o
 **Examples in this project:**
 
 1. [Configuring API alarms against Amazon API Gateway metrics](https://github.com/awslabs/realworld-serverless-application/blob/6b98360059490878f5ec43083dc27b09e096952e/ops/sam/app/alarm.template.yaml#L26-L97) rather than Lambda metrics.
+
+## Configure dashboards via the AWS CloudWatch console
+
+CloudWatch dashboards are a powerful way to get a quick view of the health of your system. They should be managed by AWS CloudFormation so they are deployed along with the rest of your application. However, writing a dashboard configuration in CloudFormation by hand is extremely painful. A nice shortcut is to use the AWS CloudWatch console to manually configure your dashboard. Then you can click on Actions -> View/edit source. This will give you the JSON definition of the dashboard, which you can copy/paste into your CloudFormation template. You should then use `Fn::Sub` to replace any hardcoded values within the dashboard definition with template references to ensure the template is portable.
+
+**Examples in this project:**
+
+1. [Dashboard definition](https://github.com/awslabs/realworld-serverless-application/blob/6b98360059490878f5ec43083dc27b09e096952e/ops/sam/app/dashboard.template.yaml#L29) was originally pasted from the CloudWatch console, but note references like [AWS region](https://github.com/awslabs/realworld-serverless-application/blob/6b98360059490878f5ec43083dc27b09e096952e/ops/sam/app/dashboard.template.yaml#L46) and [Lambda function names](https://github.com/awslabs/realworld-serverless-application/blob/6b98360059490878f5ec43083dc27b09e096952e/ops/sam/app/dashboard.template.yaml#L44) have been replaced with CloudFormation references.
