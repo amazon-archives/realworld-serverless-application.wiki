@@ -27,3 +27,11 @@ CloudWatch dashboards are a powerful way to get a quick view of the health of yo
 **Examples in this project:**
 
 1. [Dashboard definition](https://github.com/awslabs/realworld-serverless-application/blob/6b98360059490878f5ec43083dc27b09e096952e/ops/sam/app/dashboard.template.yaml#L29) was originally pasted from the CloudWatch console, but note references like [AWS region](https://github.com/awslabs/realworld-serverless-application/blob/6b98360059490878f5ec43083dc27b09e096952e/ops/sam/app/dashboard.template.yaml#L46) and [Lambda function names](https://github.com/awslabs/realworld-serverless-application/blob/6b98360059490878f5ec43083dc27b09e096952e/ops/sam/app/dashboard.template.yaml#L44) have been replaced with CloudFormation references.
+
+## Add CloudWatch Insights queries on API access logs to dashboards
+
+CloudWatch Insights combined with Amazon API Gateway access logging are a powerful combination for quickly understanding the requests coming into your service. They can be used to quickly query top users for a given time period or in an outage scenario, top users impacted by the outage. The dashboard also links you to the CloudWatch insights console, allowing you to modify the query and run it ad hoc which is useful during outage situations.
+
+**Examples in this project:**
+
+1. The dashboard defined in the ops stack includes several CloudWatch Insights queries that are useful in real world applications, e.g., [Top 10 Customers Impacted by API 5xx errors](https://github.com/awslabs/realworld-serverless-application/blob/6b98360059490878f5ec43083dc27b09e096952e/ops/sam/app/dashboard.template.yaml#L286-L301).
