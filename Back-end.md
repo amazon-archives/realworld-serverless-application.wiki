@@ -42,7 +42,7 @@ public interface ApplicationsApi {
 ```
 
 
-The `ApplicationService `class contains all business logic for the APIs. This class implements the methods defined by the `ApplicationsApi `Java interface. The code snippet below shows the implementation of the create-application API: a simple Java method that accepts the  `CreateApplicationInput  `[POJO](https://en.wikipedia.org/wiki/Plain_old_Java_object)as input to process the request for creating an application.
+The `ApplicationService `class contains all business logic for the APIs. This class implements the methods defined by the `ApplicationsApi `Java interface. The code snippet below shows the implementation of the create-application API: a simple Java method that accepts the  `CreateApplicationInput `[POJO](https://en.wikipedia.org/wiki/Plain_old_Java_object) as input to process the request for creating an application.
 
 ```java
 
