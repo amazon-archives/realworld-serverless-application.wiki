@@ -3,6 +3,7 @@ This application uses [Amazon API Gateway](https://aws.amazon.com/api-gateway/) 
 - [Define your API using OpenAPI 3](#define-your-api-using-openapi-3)
 - [Set API throttling limits](#set-api-throttling-limits)
 - [Enable API logging](#enable-api-logging)
+- [Use Amazon API Gateway to generate client SDKs](#use-amazon-api-gateway-to-generate-client-sdks)
 
 ## Define your API using OpenAPI 3
 
