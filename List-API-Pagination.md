@@ -1,7 +1,7 @@
-The ListApplications API can return a lot of results if the user creates many applications. As a result, the ListApplications API is a paginated API, meaning there is a limit on the number of results the API will return, but in the event that more results are available, it also returns a next token that can be passed to a subsequent API call to continue listing more applications. Pagination of list APIs is a best practice to ensure:
+The ListApplications API can return a lot of results if the user creates many applications. Because of this, the ListApplications API is defined as a paginated API, meaning there is a limit on the number of results the API will return in a single call, but in the event that more results are available, it also returns a next token that can be passed to a subsequent API call to continue listing more applications. Pagination of list APIs is a best practice to ensure:
 
 1. the response won't exceed the length limit of the framework that is handling it.
-1. the caller has precise control over the maximum number of results one API call can return.
+1. the caller and service have precise control over the maximum number of results one API call can return.
 
 When it comes to implementing next token, there are additional best practices:
 
