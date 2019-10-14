@@ -1,5 +1,8 @@
 Integration tests are a critical part of ensuring software quality. This page includes patterns and best practices for integration testing this application.
 
+- [Cucumber acceptance tests](#cucumber-acceptance-tests)
+- [Nightwatch.js UI tests](#nightwatchjs-ui-tests)
+
 ## Cucumber acceptance tests
 
 [Cucumber](https://cucumber.io) is a tool that enables behavior-driven development (BDD). This application uses it to define and execute acceptance level integration tests of the backend service. BDD involves translating end user requirements into test scenarios written in plain english that all stakeholders can understand, review, and agree upon *before* a feature is implemented. Here is an example of a test scenario in Cucumber:
