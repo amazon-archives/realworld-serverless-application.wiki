@@ -1,5 +1,10 @@
 The static website provides a user interface (UI) for interacting with the backend service. In this project, we have created a simple Vue.js web app that allows users to login via Amazon Cognito and then makes requests to the backend REST API.
 
+- [Visiting the Website](#visiting-the-website)
+- [Amazon Cognito Integration](#amazon-cognito-integration)
+- [Deployment to S3](#deployment-to-s3)
+- [Integration Tests](#integration-tests)
+
 ## Visiting the Website
 
 The web application is hosted in an S3 bucket created by the web app CloudFormation template. To find the website URL:
