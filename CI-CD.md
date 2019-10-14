@@ -4,6 +4,10 @@ Although the [Quick Start](https://github.com/awslabs/realworld-serverless-appli
 
 The following sections describe how CI/CD are setup for this serverless application via [AWS CodeBuild](https://aws.amazon.com/codebuild/) and [AWS CodePipeline](https://aws.amazon.com/codepipeline/), as well as how you can install this same CI/CD setup on a fork of this repository in your own account.
 
+- [CI](#ci)
+- [CD](#cd)
+- [CI/CD Setup](#deployment-to-s3)
+
 ## CI
 
 Serverless application [aws-sam-codebuild-ci](https://serverlessrepo.aws.amazon.com/applications/arn:aws:serverlessrepo:us-east-1:646794253159:applications~aws-sam-codebuild-ci) is used to setup CI for this GitHub repository using AWS CodeBuild. You can follow the steps in the [README](https://github.com/awslabs/aws-sam-codebuild-ci) of aws-sam-codebuild-ci to setup CI for your GitHub repository or your fork of realworld-serverless-application repository.
