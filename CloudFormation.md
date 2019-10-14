@@ -1,5 +1,10 @@
 This application uses [AWS CloudFormation](https://aws.amazon.com/cloudformation/) to define and deploy the application to AWS. This page includes patterns and best practices for working with CloudFormation that are used in this application. Note, if you are new to AWS CloudFormation, you may want to read [this introduction page](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) from the AWS CloudFormation User Guide before continuing.
 
+- [Organize resources into nested stacks](#organize-resources-into-nested-stacks)
+- [Use pseudo parameters for increased portability](#use-pseudo-parameters-for-increased-portability)
+- [Let CloudFormation generate resource names](#let-cloudFormation-generate-resource-names)
+- [Referencing Stack Resources](#referencing-stack-resources)
+
 ## Organize resources into nested stacks
 
 More complex component stacks use [nested stacks](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-nested-stacks.html) to organize the resources within that component. For example, the backend stack has a nested stack for API resources and another one for database resources. Similarly, the ops stack has a nested stack for alarms and another one for dashboards.
