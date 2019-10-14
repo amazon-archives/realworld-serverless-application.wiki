@@ -117,3 +117,28 @@ For deployment to AWS, we use [AWS Serverless Application Model (SAM)](https://g
 1) *Nested stacks* make the templates reusable across different stacks. As your infrastructure grows, common patterns can be converted into templates, and these templates can be defined as resources in other templates. In this project, we have added a root level SAM template called template.yaml for each component. Within that template, nested templates, such as database.template.yaml and api.template.yaml, are defined as resources. These nested templates, in turn, define the specific resources required by the component, such as an API Gateway API and a DynamoDB table. 
 
 2) For *parameter referencing* we used [AWS Systems Manager Parameter store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html), which allows configurable parameters to be stored in a parameter store and referenced inside a SAM template. A parameter store also allows referencing these directly inside Lambda functions instead of passing them as environment variables. It allows managing the configuration values independent of your service deployment.
+
+## Running Integration Tests
+
+Integration tests for the back-end are included in this project and run as part of the CD pipeline when any changes are made. You can also run the integration tests manually.
+
+First, you will need an Amazon S3 bucket to run the integration tests. If you don't have one, you can run the following AWS CLI command to create one:
+
+```bash
+aws s3 mb s3://<your S3 bucket name>
+```
+
+The S3 bucket will store the packaged artifacts, and AWS CloudFormation will use them for deployment.
+
+Then run the following commands from the repository root directory to run the integration tests:
+
+```bash
+cd backend
+mvn clean verify -DpackageBucket=<your S3 bucket name>
+```
+
+The command will run the following three integration test phases:
+
+1. `pre-integration-test`: deploys the service into your AWS account as a test CloudFormation stack. It also deploys a stack to bring up the resources that are needed by the integration tests.
+1. `integration-test`: runs the integration tests against the created Amazon API Gateway endpoint of the test CloudFormation stack. 
+1. `post-integration-test`: deletes the CloudFormation stacks created in the `pre-integration-test` phase.
