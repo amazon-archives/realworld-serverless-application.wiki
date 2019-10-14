@@ -1,5 +1,10 @@
 This application uses [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) as the backend database supporting the REST API. DynamoDB is a great choice for serverless APIs, because it is feature-rich and delivers single-digit millisecond performance at any scale. The DynamoDB Developer Guide already includes an extensive [best practices](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html) section, so this page will focus on specific best practices used by this application.
 
+- [Configure auto-scaling](#configure-auto-scaling)
+- [Enable encryption at rest](#enable-encryption-at-rest)
+- [Enable point-in-time recovery (PITR)](#enable-point-in-time-recovery-pitr)
+- [Enable DynamoDB streams for async processing](#enable-dynamodb-streams-for-async-processing)
+
 ## Configure auto-scaling
 
 While DynamoDB does allow manually passing provisioned throughput values, it is much preferred to setup autoscaling to scale up read/write throughput as traffic increases to maintain availability and scale down read/write throughput as traffic decreases to reduce cost. The simplest auto-scaling solution for DynamoDB is to enable on-demand billing mode. To learn more about DynamoDB read/write capacity options, see the DynamoDB [Developer Guide](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadWriteCapacityMode.html).
