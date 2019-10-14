@@ -20,7 +20,7 @@ A quick word about JAX-RS (and Jersey)
 ## Code Snippets
 Let’s walk through a few sections of code that help show how requests get routed and then processed by the appropriate Java methods of the application. It will be helpful to see how we used existing Java frameworks to help developers stay focused on writing just the business logic of the application. 
 
-The code snippet below shows JAX-RS annotations defined for the create-application API in the ApplicationsApi Java Interface generated from the [API spec](https://github.com/awslabs/realworld-serverless-application/blob/master/backend/swagger/api.yaml).
+The code snippet below shows JAX-RS annotations defined for the create-application API in the ApplicationsApi Java Interface generated from the [API spec](https://github.com/awslabs/realworld-serverless-application/blob/30a2cf044fb77c2ea0faf69d33a26281e2ab5480/backend/swagger/api.yaml).
 
 ```java
 @javax.annotation.Generated(value = "io.swagger.codegen.v3.generators.java.JavaJAXRSSpecServerCodegen", date = "2019-10-10T15:53:41.375-07:00[America/Los_Angeles]")
@@ -42,7 +42,7 @@ public interface ApplicationsApi {
 ```
 
 
-The `ApplicationService `class contains all business logic for the APIs. This class implements the methods defined by the `ApplicationsApi `Java interface. The code snippet below shows the implementation of the create-application API: a simple Java method that accepts the  `CreateApplicationInput `[POJO](https://en.wikipedia.org/wiki/Plain_old_Java_object) as input to process the request for creating an application.
+The `ApplicationService` class contains all business logic for the APIs. This class implements the methods defined by the `ApplicationsApi` Java interface. The code snippet below shows the implementation of the create-application API: a simple Java method that accepts the  `CreateApplicationInput` [POJO](https://en.wikipedia.org/wiki/Plain_old_Java_object) as input to process the request for creating an application.
 
 ```java
 
@@ -74,7 +74,7 @@ The `ApplicationService `class contains all business logic for the APIs. This cl
 ```
 Finally, the code snippet below shows how Amazon API Gateway requests get routed (from the Lambda handler) to the appropriate Java methods in the `ApplicationService `class. 
 
-As mentioned earlier, the project uses the Jersey framework (an implementation of JAX-RS). The `ApplicationService  `class is registered with `ResourceConfig `(a Jersey Application) so that Jersey can forward REST calls to the appropriate methods in `ApplicationService `class. The API requests get sent to Jersey via the `JerseyLambdaContainerHandler  `middle ware component that natively supports API Gateway's proxy integration models for requests and responses. This middle ware component is part of the open source [AWS Serverless Java Container](https://github.com/awslabs/aws-serverless-java-container) framework which provides Java wrappers to run Jersey, Spring, Spark, and other Java-based framework apps inside AWS Lambda.
+As mentioned earlier, the project uses the Jersey framework (an implementation of JAX-RS). The `ApplicationService ` class is registered with `ResourceConfig` (a Jersey Application) so that Jersey can forward REST calls to the appropriate methods in `ApplicationService` class. The API requests get sent to Jersey via the `JerseyLambdaContainerHandler` middle ware component that natively supports API Gateway's proxy integration models for requests and responses. This middle ware component is part of the open source [AWS Serverless Java Container](https://github.com/awslabs/aws-serverless-java-container) framework which provides Java wrappers to run Jersey, Spring, Spark, and other Java-based framework apps inside AWS Lambda.
 
 ```java
 /**
@@ -112,7 +112,8 @@ public class ApiLambdaHandler implements RequestStreamHandler {
 }
 ```
 ## Application Templates
-For deployment to AWS, we use [AWS Serverless Application Model (SAM)](https://github.com/awslabs/serverless-application-model), which provides shorthand syntax to express functions, APIs, databases, and event source mappings. These templates can be deployed manually or as part of an automated pipeline. When organizing our templates, we adopted two key best practices learned over the years at AWS: nested stacks and parameter referencing:
+
+For deployment to AWS, we use [AWS Serverless Application Model (SAM)](https://aws.amazon.com/serverless/sam/), which provides shorthand syntax to express functions, APIs, databases, and event source mappings. These templates can be deployed manually or as part of an automated pipeline. When organizing our templates, we adopted two key best practices learned over the years at AWS: nested stacks and parameter referencing:
 
 1) *Nested stacks* make the templates reusable across different stacks. As your infrastructure grows, common patterns can be converted into templates, and these templates can be defined as resources in other templates. In this project, we have added a root level SAM template called template.yaml for each component. Within that template, nested templates, such as database.template.yaml and api.template.yaml, are defined as resources. These nested templates, in turn, define the specific resources required by the component, such as an API Gateway API and a DynamoDB table. 
 
