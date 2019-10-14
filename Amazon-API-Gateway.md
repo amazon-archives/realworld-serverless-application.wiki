@@ -1,5 +1,9 @@
 This application uses [Amazon API Gateway](https://aws.amazon.com/api-gateway/) for the backend REST API. Each REST endpoint is configured to invoke an [AWS Lambda](https://aws.amazon.com/lambda/) function to process each request. This page includes patterns and best practices for working with Amazon API Gateway that are used in this application.
 
+- [Define your API using OpenAPI 3](#define-your-api-using-openapi-3)
+- [Set API throttling limits](#set-api-throttling-limits)
+- [Enable API logging](#enable-api-logging)
+
 ## Define your API using OpenAPI 3
 
 [OpenAPI](https://swagger.io/docs/specification/about/) is an API description format for REST APIs. It allows you to define your API endpoints, operations, and authentication methods in a single, declarative file. Defining your API using OpenAPI has several advantages:
