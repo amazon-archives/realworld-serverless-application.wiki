@@ -13,3 +13,4 @@ Content
    1. [Amazon API Gateway](https://github.com/awslabs/realworld-serverless-application/wiki/Amazon-API-Gateway)
    1. [AWS Lambda](https://github.com/awslabs/realworld-serverless-application/wiki/AWS-Lambda)
    1. [Operations (DevOps)](https://github.com/awslabs/realworld-serverless-application/wiki/Operations-(DevOps))
+   1. [Integration Tests](https://github.com/awslabs/realworld-serverless-application/wiki/Integration-Tests)
