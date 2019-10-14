@@ -1,5 +1,10 @@
 This application uses [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/) for managing operations (DevOps). This page includes patterns and best practices for working with CloudWatch that are used in this application.
 
+- [Setup operations infrastructure in a separate stack](#setup-operations-infrastructure-in-a-separate-stack)
+- [Alarming on API metrics vs Lambda metrics](#alarming-on-api-metrics-vs-lambda-metrics)
+- [Configure dashboards via the AWS CloudWatch console](#configure-dashboards-via-the-aws-cloudwatch-console)
+- [Add CloudWatch Insights queries on API access logs to dashboards](#add-cloudwatch-insights-queries-on-api-access-logs-to-dashboards)
+
 ## Setup operations infrastructure in a separate stack
 
 Operations infrastructure like alarms and dashboards are setup in a separate stack from the primary backend service infrastructure. This keeps deployment of operations infrastructure decoupled from deployment of the actual backend service. This is useful because generally you will want to deploy changes to alarms and dashboards quickly compared to deployment of the actual production service. It also helps you avoid hitting CloudFormation stack resource limits since a complex service can have many alarms.
