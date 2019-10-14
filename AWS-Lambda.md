@@ -1,5 +1,10 @@
 This application uses [AWS Lambda](https://aws.amazon.com/lambda/) for executing application logic. This page includes patterns and best practices for working with Lambda that are used in this application.
 
+- [Use `AWS::Serverless::Function` to define Lambda functions in CloudFormation](#use-awsserverlessfunction-to-define-lambda-functions-in-cloudformation)
+- [Configure async Lambda functions with a Dead-letter Queue (DLQ)](#configure-async-lambda-functions-with-a-dead-letter-queue-dlq)
+- [Use a serverless API router library](#use-a-serverless-api-router-library)
+- [Optimize the AWS Java SDK for better coldstart performance](#optimize-the-aws-java-sdk-for-better-coldstart-performance)
+
 ## Use `AWS::Serverless::Function` to define Lambda functions in CloudFormation
 
 `AWS::Serverless::Function` is a special resource type provided by [AWS SAM](https://aws.amazon.com/serverless/sam/), which simplifies configuration of Lambda functions and related resources such as IAM roles, permissions, and event source mappings. When using `AWS::Serverless::Function`, there are additional best practices:
