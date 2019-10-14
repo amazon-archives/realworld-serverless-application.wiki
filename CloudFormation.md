@@ -14,6 +14,8 @@ In addition to general organization of resources, nested stacks are also useful 
 1. helping you to avoid hitting the CloudFormation [stack resource limit](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-limits.html). This is very important since CloudFormation does not support refactoring resources between stacks, so fixing this after hitting the limit can be painful.
 1. tagging a group of related resources with the same AWS tags. When you tag a nested stack, the same tags are applied to all resources within the nested stack that support tagging.
 
+**Note:** In this example application, the DynamoDB table storing the backend data is created in a nested stack along with the rest of the backend top-level stack. However, some teams opt to create their database resources in a completely separate top-level stack with its own CD pipeline in order to minimize deployments to database resources.
+
 **Examples in this project:**
 
 1. The backend template [contains nested stacks](https://github.com/awslabs/realworld-serverless-application/blob/c0e5397e252522da055d50d7da8b892f1bb10d36/backend/sam/app/template.yaml#L27-L39) organizing [API resources](https://github.com/awslabs/realworld-serverless-application/blob/c0e5397e252522da055d50d7da8b892f1bb10d36/backend/sam/app/api.template.yaml) and [database resources](https://github.com/awslabs/realworld-serverless-application/blob/c0e5397e252522da055d50d7da8b892f1bb10d36/backend/sam/app/database.template.yaml) into separate nested stacks.
