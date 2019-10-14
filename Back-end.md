@@ -72,9 +72,9 @@ The `ApplicationService` class contains all business logic for the APIs. This cl
     return modelMapper.map(applicationRecord, Application.class);
   }
 ```
-Finally, the code snippet below shows how Amazon API Gateway requests get routed (from the Lambda handler) to the appropriate Java methods in the `ApplicationService `class. 
+Finally, the code snippet below shows how Amazon API Gateway requests get routed (from the Lambda handler) to the appropriate Java methods in the `ApplicationService` class. 
 
-As mentioned earlier, the project uses the Jersey framework (an implementation of JAX-RS). The `ApplicationService ` class is registered with `ResourceConfig` (a Jersey Application) so that Jersey can forward REST calls to the appropriate methods in `ApplicationService` class. The API requests get sent to Jersey via the `JerseyLambdaContainerHandler` middle ware component that natively supports API Gateway's proxy integration models for requests and responses. This middle ware component is part of the open source [AWS Serverless Java Container](https://github.com/awslabs/aws-serverless-java-container) framework which provides Java wrappers to run Jersey, Spring, Spark, and other Java-based framework apps inside AWS Lambda.
+As mentioned earlier, the project uses the Jersey framework (an implementation of JAX-RS). The `ApplicationService` class is registered with `ResourceConfig` (a Jersey Application) so that Jersey can forward REST calls to the appropriate methods in `ApplicationService` class. The API requests get sent to Jersey via the `JerseyLambdaContainerHandler` middle ware component that natively supports API Gateway's proxy integration models for requests and responses. This middle ware component is part of the open source [AWS Serverless Java Container](https://github.com/awslabs/aws-serverless-java-container) framework which provides Java wrappers to run Jersey, Spring, Spark, and other Java-based framework apps inside AWS Lambda.
 
 ```java
 /**
