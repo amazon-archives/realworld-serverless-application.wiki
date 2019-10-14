@@ -6,7 +6,7 @@ The following sections describe how CI/CD are setup for this serverless applicat
 
 - [CI](#ci)
 - [CD](#cd)
-- [CI/CD Setup](#deployment-to-s3)
+- [CI/CD Setup](#cicd-setup)
 
 ## CI
 
